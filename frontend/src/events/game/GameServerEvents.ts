@@ -11,9 +11,9 @@ import {
     ResourceType
 } from "@/game/core/types.ts";
 import {BuildRejectionReason} from "@/game/events/GameEventTypes.ts";
-import type {Hex} from "@/game/utils/HexGeometry/Hex.ts";
-import type {Vertex} from "@/game/utils/HexGeometry/Vertex.ts";
-import type {Edge} from "@/game/utils/HexGeometry/Edge.ts";
+import type {Hex} from "@/game/domain/geometry/Hex.ts";
+import type {Vertex} from "@/game/domain/geometry/Vertex.ts";
+import type {Edge} from "@/game/domain/geometry/Edge.ts";
 import type {TradeOfferDTO, TradeOfferResponseKind} from "@/game/hud/panels/tradeOffer/types.ts";
 
 export const GAME_SERVER = `${SERVER}${DOT_SEPARATOR}${GAME_NAMESPACE}${DOT_SEPARATOR}` as const;

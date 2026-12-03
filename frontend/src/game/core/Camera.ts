@@ -1,6 +1,6 @@
 // core/Camera.ts
 import { type Vec2 }               from '@/game/utils/Vec2';
-import { type Hex }                from '@/game/utils/HexGeometry/Hex';
+import { type Hex }                from '@/game/domain/geometry/Hex';
 import { type Layout, layout }     from '@/game/utils/HexGeometry/Layout';
 import { type Orientation }        from '@/game/utils/HexGeometry/Orientation';
 import { type ResolutionManager, type Resolution } from '@/game/core/ResolutionManager';

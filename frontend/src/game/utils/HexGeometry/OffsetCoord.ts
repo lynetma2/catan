@@ -1,7 +1,7 @@
 // Assuming Hex is imported:
 // import { Hex } from './hex-math';
 
-import type {Hex} from "@/game/utils/HexGeometry/Hex.ts";
+import type {Hex} from "@/game/domain/geometry/Hex.ts";
 import type {DoubledCoord} from "@/game/utils/HexGeometry/DoubledCoord.ts";
 
 /**

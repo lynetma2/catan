@@ -1,4 +1,4 @@
-import { type Hex, hex } from './Hex';
+import { type Hex, hex } from './Hex.ts';
 
 /**
  * A vertex is the corner point shared by exactly 3 hexagonal tiles.
@@ -82,7 +82,7 @@ export const vertex = {
     /**
      * Returns the 3 edges emanating from this vertex.
      */
-    edges: (v: Vertex): import('./Edge').Edge[] => {
+    edges: (v: Vertex): import('./Edge.ts').Edge[] => {
         const [a, b, c] = v.hexes;
         return [
             { hexes: edgeSort([a, b]) as [Hex, Hex] },

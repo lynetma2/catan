@@ -2,9 +2,9 @@
 import {type BuildTarget, BuildTargetKind, PieceType} from "@/game/core/types.ts";
 import type {Camera} from "@/game/core/Camera.ts";
 import type {Vec2} from "@/game/utils/Vec2.ts";
-import {hex} from "@/game/utils/HexGeometry/Hex.ts";
-import {vertex, type Vertex} from "@/game/utils/HexGeometry/Vertex.ts";
-import {edge, type Edge} from "@/game/utils/HexGeometry/Edge.ts";
+import {hex} from "@/game/domain/geometry/Hex.ts";
+import {vertex, type Vertex} from "@/game/domain/geometry/Vertex.ts";
+import {edge, type Edge} from "@/game/domain/geometry/Edge.ts";
 import type {SharedState} from "@/game/core/SharedState.ts";
 import type {EventBus} from "@/game/core/EventBus.ts";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";

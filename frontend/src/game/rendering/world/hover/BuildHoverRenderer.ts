@@ -1,9 +1,9 @@
 // rendering/world/hover/BuildHoverRenderer.ts
 import type {HoverTheme} from "@/game/rendering/world/WorldTheme.ts";
 import type {Camera} from "@/game/core/Camera.ts";
-import type {Vertex} from "@/game/utils/HexGeometry/Vertex.ts";
-import {edge, type Edge} from "@/game/utils/HexGeometry/Edge.ts";
-import type {Hex} from "@/game/utils/HexGeometry/Hex.ts";
+import type {Vertex} from "@/game/domain/geometry/Vertex.ts";
+import {edge, type Edge} from "@/game/domain/geometry/Edge.ts";
+import type {Hex} from "@/game/domain/geometry/Hex.ts";
 import type {Vec2} from "@/game/utils/Vec2.ts";
 import type {BuildHoverState} from "@/game/world/systems/hover/BuildHoverSystem.ts";
 import {type BuildTarget, BuildTargetKind} from "@/game/core/types.ts";

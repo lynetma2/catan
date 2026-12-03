@@ -1,9 +1,9 @@
 // utils/HexGeometry/Layout.test.ts
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { layout } from './Layout';
-import { hex } from '@/game/utils/HexGeometry/Hex';
+import { hex } from '@/game/domain/geometry/Hex';
 import type { Vec2 } from '@/game/utils/Vec2';
-import type { Hex } from '@/game/utils/HexGeometry/Hex';
+import type { Hex } from '@/game/domain/geometry/Hex';
 
 describe('HexGeometry: layout', () => {
     // Custom helpers for checking floating point objects

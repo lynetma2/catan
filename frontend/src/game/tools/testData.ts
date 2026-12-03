@@ -3,9 +3,9 @@
 // ─── Players ──────────────────────────────────────────────────────────
 
 
-import {type Hex, hex} from "@/game/utils/HexGeometry/Hex.ts";
-import type {Vertex} from "@/game/utils/HexGeometry/Vertex.ts";
-import type {Edge} from "@/game/utils/HexGeometry/Edge.ts";
+import {type Hex, hex} from "@/game/domain/geometry/Hex.ts";
+import type {Vertex} from "@/game/domain/geometry/Vertex.ts";
+import type {Edge} from "@/game/domain/geometry/Edge.ts";
 import {
     GamePhase,
     type GameSnapshot,

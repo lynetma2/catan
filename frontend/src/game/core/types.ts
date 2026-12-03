@@ -1,7 +1,21 @@
-import type {Hex} from "@/game/utils/HexGeometry/Hex.ts";
-import type {Vertex} from "@/game/utils/HexGeometry/Vertex.ts";
-import type {Edge} from "@/game/utils/HexGeometry/Edge.ts";
+import type {Hex} from "@/game/domain/geometry/Hex.ts";
+import type {Vertex} from "@/game/domain/geometry/Vertex.ts";
+import type {Edge} from "@/game/domain/geometry/Edge.ts";
 import type {TradeOfferDTO} from "../hud/panels/tradeOffer/types";
+import { ResourceType } from "@/game/domain/vocabulary/ResourceType.ts";
+export { ResourceType };
+import { PieceType } from "@/game/domain/vocabulary/PieceType.ts";
+export { PieceType };
+import { BuildTargetKind } from "@/game/domain/vocabulary/BuildTargetKind.ts";
+export { BuildTargetKind };
+import { TileType, TileKind, type LandTileType } from "@/game/domain/vocabulary/TileType.ts";
+export { TileType, TileKind, type LandTileType };
+import { GamePhase } from "@/game/domain/vocabulary/GamePhase.ts";
+export { GamePhase };
+import { DevelopmentCardType } from "@/game/domain/vocabulary/DevelopmentCardType.ts";
+export { DevelopmentCardType };
+import type { Resource } from "@/game/domain/player/Resource.ts";
+export type { Resource };
 
 export interface Player {
     id: string;
@@ -10,19 +24,6 @@ export interface Player {
     resources: Resource[];
     devCards: DevelopmentCardInternal[]
     victoryPoints: number;
-}
-
-export enum ResourceType {
-    Lumber = "lumber",
-    Brick = "brick",
-    Wool = "wool",
-    Grain = "grain",
-    Ore = "ore"
-}
-
-export interface Resource {
-    resourceType: ResourceType,
-    uid: string
 }
 
 export interface DevelopmentCardId {
@@ -35,18 +36,6 @@ export interface DevelopmentCardInternal {
     type: DevelopmentCardType;
     uid: string;
     purchasedOnTurn: number;
-}
-
-export enum PieceType {
-    Road = "road",
-    Settlement = "settlement",
-    City = "city"
-}
-
-export enum BuildTargetKind {
-    Vertex = 'vertex',
-    Edge = 'edge',
-    Hex = 'hex',
 }
 
 export type BuildTarget =
@@ -63,25 +52,6 @@ export interface PlacementState {
     vertices: { vertex: Vertex; piece: PlacedPiece }[];
     edges: { edge: Edge; piece: PlacedPiece }[];
 }
-
-export enum TileType {
-    Forest = 'forest',
-    Hills = 'hills',
-    Pasture = 'pasture',
-    Fields = 'fields',
-    Mountains = 'mountains',
-    Desert = 'desert',
-    Sea = 'sea',
-}
-
-// 1. Let's make an enum for 'kind' to stay consistent!
-export enum TileKind {
-    Land = 'land',
-    Desert = 'desert',
-    Sea = 'sea',
-}
-
-export type LandTileType = Exclude<TileType, TileType.Desert | TileType.Sea>;
 
 export type PortResource = ResourceType | 'any';
 
@@ -174,42 +144,6 @@ export interface StealSession {
     isActive: boolean;
     retrievingPlayerId: string;
     candidates: string[];
-}
-
-export enum GamePhase {
-    /** initial placement — settlement */
-    SetupPlaceSettlement = 'setup_place_settlement',
-
-    /** initial placement — road after settlement */
-    SetupPlaceRoad = 'setup_place_road',
-
-    /** waiting to roll dice */
-    PreRoll = 'pre_roll',
-
-    /** dice rolled, can build/trade */
-    PostRoll = 'post_roll',
-
-    /** 7 rolled or knight played — must move robber */
-    RobberPlacement = 'robber_placement',
-
-    /** robber placed — must choose player to steal from */
-    RobberSteal = 'robber_steal',
-
-    /** Seven Rolled - must discard half cards */
-    Discard = 'discard',
-
-    RoadBuilding = 'road_building',
-
-    /** game over */
-    End = 'end',
-}
-
-export enum DevelopmentCardType {
-    Knight = 'knight',
-    RoadBuilding = 'roadBuilding',
-    YearOfPlenty = 'yearOfPlenty',
-    Monopoly = 'monopoly',
-    VictoryPoint = 'victoryPoint',
 }
 
 export const TileToResourceMap: Record<LandTileType, ResourceType> = {

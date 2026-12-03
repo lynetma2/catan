@@ -1,9 +1,9 @@
 import {ACTION, DOT_SEPARATOR} from "@/events/shared/RootEventNamespaces.ts";
 import type {EventUnion} from "@/events/shared/EventTypes.ts";
 import {GAME_NAMESPACE} from "@/events/game/GameNamespace.ts";
-import type {Vertex} from "@/game/utils/HexGeometry/Vertex.ts";
-import type {Edge} from "@/game/utils/HexGeometry/Edge.ts";
-import type {Hex} from "@/game/utils/HexGeometry/Hex.ts";
+import type {Vertex} from "@/game/domain/geometry/Vertex.ts";
+import type {Edge} from "@/game/domain/geometry/Edge.ts";
+import type {Hex} from "@/game/domain/geometry/Hex.ts";
 import {type Resource, ResourceType} from "@/game/core/types.ts";
 
 export const GAME_ACTION = `${ACTION}${DOT_SEPARATOR}${GAME_NAMESPACE}${DOT_SEPARATOR}`;

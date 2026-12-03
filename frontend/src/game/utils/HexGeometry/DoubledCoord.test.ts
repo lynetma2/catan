@@ -1,7 +1,7 @@
 // utils/HexGeometry/DoubledCoord.test.ts
 import { describe, it, expect } from 'vitest';
 import { doubledCoord, type DoubledCoord } from './DoubledCoord'; // Adjust import path as needed
-import type { Hex } from '@/game/utils/HexGeometry/Hex';
+import type { Hex } from '@/game/domain/geometry/Hex';
 
 describe('DoubledCoord', () => {
 

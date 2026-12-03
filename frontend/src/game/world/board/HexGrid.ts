@@ -1,7 +1,7 @@
 // world/board/HexGrid.ts
-import {hex, type Hex} from '@/game/utils/HexGeometry/Hex';
-import {vertex, type Vertex} from '@/game/utils/HexGeometry/Vertex';
-import {edge, type Edge} from '@/game/utils/HexGeometry/Edge';
+import {hex, type Hex} from '@/game/domain/geometry/Hex';
+import {vertex, type Vertex} from '@/game/domain/geometry/Vertex';
+import {edge, type Edge} from '@/game/domain/geometry/Edge';
 import {
     type HexGridState,
     type LandTile,

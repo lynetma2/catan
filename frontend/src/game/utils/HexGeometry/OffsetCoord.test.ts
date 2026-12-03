@@ -1,7 +1,7 @@
 // utils/HexGeometry/OffsetCoord.test.ts
 import { describe, it, expect } from 'vitest';
 import { offsetCoord, type OffsetCoord } from './OffsetCoord'; // Adjust import path
-import type { Hex } from '@/game/utils/HexGeometry/Hex';
+import type { Hex } from '@/game/domain/geometry/Hex';
 import type { DoubledCoord } from '@/game/utils/HexGeometry/DoubledCoord';
 
 describe('offsetCoord', () => {

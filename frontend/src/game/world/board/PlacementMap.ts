@@ -1,7 +1,7 @@
-import type {Vertex} from "@/game/utils/HexGeometry/Vertex.ts";
+import type {Vertex} from "@/game/domain/geometry/Vertex.ts";
 import {PieceType, type PlacedPiece, type PlacementState} from "@/game/core/types.ts";
-import type {Edge} from "@/game/utils/HexGeometry/Edge.ts";
-import {hex, type Hex} from "@/game/utils/HexGeometry/Hex.ts";
+import type {Edge} from "@/game/domain/geometry/Edge.ts";
+import {hex, type Hex} from "@/game/domain/geometry/Hex.ts";
 
 
 export class PlacementMap {

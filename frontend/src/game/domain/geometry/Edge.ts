@@ -1,5 +1,5 @@
-import { type Hex, hex } from './Hex';
-import { type Vertex, vertex } from './Vertex';
+import { type Hex, hex } from './Hex.ts';
+import { type Vertex, vertex } from './Vertex.ts';
 
 /**
  * An edge is the boundary shared by exactly 2 hexagonal tiles.

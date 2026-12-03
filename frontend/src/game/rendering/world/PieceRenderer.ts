@@ -2,8 +2,8 @@
 import type {PieceTheme} from "@/game/rendering/world/WorldTheme.ts";
 import type {Camera} from "@/game/core/Camera.ts";
 import type {PlacedPiece, PlacementState} from "@/game/core/types.ts";
-import {edge, type Edge} from "@/game/utils/HexGeometry/Edge.ts";
-import type {Vertex} from "@/game/utils/HexGeometry/Vertex.ts";
+import {edge, type Edge} from "@/game/domain/geometry/Edge.ts";
+import type {Vertex} from "@/game/domain/geometry/Vertex.ts";
 import type {Vec2} from "@/game/utils/Vec2.ts";
 import {ButtonType} from "@/game/hud/types.ts";
 import {BUTTON_STYLES} from "@/game/rendering/theme/ButtonTheme.ts";

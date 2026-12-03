@@ -2,7 +2,7 @@
 import {HexGrid} from './HexGrid';
 import {PlacementMap} from './PlacementMap';
 import {type PlacementSnapshot, TileKind} from "@/game/core/types.ts";
-import type {Hex} from "@/game/utils/HexGeometry/Hex.ts";
+import type {Hex} from "@/game/domain/geometry/Hex.ts";
 
 export class Board {
     readonly hexGrid:      HexGrid;
