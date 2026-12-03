@@ -15,7 +15,7 @@ import {ResourcePanelManager} from "@/game/hud/panels/resource/ResourcePanelMana
 import {TradeOfferManager} from "@/game/hud/panels/tradeOffer/TradeOfferManager.ts";
 import {RobberStealPanel} from "@/game/hud/panels/robber/RobberStealPanel.ts";
 import type {Camera} from "@/game/core/Camera.ts";
-import {GameServerEvents} from "@/events/game/GameServerEvents.ts";
+import {GameServerEvents} from "@/game/dto/events/GameServerEvents.ts";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
 
 export class HUD implements InputLayer {

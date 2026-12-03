@@ -1,9 +1,9 @@
 import {LobbyActionEvents} from "@/events/lobby/LobbyActionEvents";
 
 import {LobbyServerEvents} from "@/events/lobby/LobbyServerEvents";
-import type {GameActionEventMap} from "@/events/game/GameActionEvents.ts";
+import type {GameActionEventMap} from "@/game/dto/events/GameActionEvents.ts";
 import type {GameUiEventMap} from "@/events/game/GameUiEvents.ts";
-import type {GameServerEventMap} from "@/events/game/GameServerEvents.ts";
+import type {GameServerEventMap} from "@/game/dto/events/GameServerEvents.ts";
 
 export const AppEvents = {
     action: {

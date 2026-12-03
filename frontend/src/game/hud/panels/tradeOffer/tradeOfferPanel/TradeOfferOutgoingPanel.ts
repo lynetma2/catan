@@ -18,7 +18,7 @@ import {
 } from "@/game/hud/panels/tradeOffer/TradeOfferPanelLayout.ts";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
 import {vec2} from "@/game/utils/Vec2.ts";
-import {GameActionEventCreators} from "@/events/game/GameActionEvents.ts";
+import {GameActionEventCreators} from "@/game/dto/events/GameActionEvents.ts";
 import {containsPoint} from "@/game/utils/Rect.ts";
 
 export class TradeOfferOutgoingPanel extends TradeOfferBasePanel<TradeOfferOutgoingState> {

@@ -17,7 +17,7 @@ import {DiscardMode} from "@/game/hud/panels/resource/modes/DiscardMode.ts";
 import {ResourceSelectionMode} from "@/game/hud/panels/resource/modes/ResourceSelectionMode.ts"; // <-- Added
 import {type Rect, unionRects} from "@/game/utils/Rect.ts";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
-import {GameServerEvents} from "@/events/game/GameServerEvents.ts";
+import {GameServerEvents} from "@/game/dto/events/GameServerEvents.ts";
 import {GameUiEvents} from "@/events/game/GameUiEvents.ts";
 import {GamePhase} from "@/game/core/types";
 

@@ -2,7 +2,7 @@
 import type {SharedState} from "@/game/core/SharedState.ts";
 import {EventBus} from "@/game/core/EventBus.ts";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
-import {GameServerEvents} from "@/events/game/GameServerEvents.ts";
+import {GameServerEvents} from "@/game/dto/events/GameServerEvents.ts";
 import {GameUiEvents} from "@/events/game/GameUiEvents.ts";
 import {GamePhase, type Resource, type StealFlowState} from "@/game/core/types.ts";
 

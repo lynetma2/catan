@@ -13,7 +13,7 @@ import {GameUiEventCreators} from "@/events/game/GameUiEvents.ts";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
 import type {Rect} from "@/game/utils/Rect.ts";
 import {DevelopmentCardType} from "@/game/core/types.ts";
-import {GameActionEventCreators} from "@/events/game/GameActionEvents.ts";
+import {GameActionEventCreators} from "@/game/dto/events/GameActionEvents.ts";
 
 
 export class BrowseMode implements ResourcePanelMode<BrowseModeState> {

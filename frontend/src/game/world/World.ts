@@ -8,9 +8,9 @@ import {InputType, type NormalizedInputEvent} from "@/game/core/Input/InputEvent
 import type {WorldState} from "@/game/world/types.ts";
 
 // Event imports
-import {GameServerEvents} from "@/events/game/GameServerEvents";
+import {GameServerEvents} from "@/game/dto/events/GameServerEvents";
 import {GameUiEvents} from "@/events/game/GameUiEvents";
-import {GameActionEventCreators} from "@/events/game/GameActionEvents";
+import {GameActionEventCreators} from "@/game/dto/events/GameActionEvents";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
 import {type BuildHoverMode, BuildHoverSystem} from "@/game/world/systems/hover/BuildHoverSystem.ts";
 import {RobberHoverSystem} from "@/game/world/systems/hover/RobberHoverSystem.ts";

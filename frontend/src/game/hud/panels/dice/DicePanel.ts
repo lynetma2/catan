@@ -8,8 +8,8 @@ import {InputType, type NormalizedInputEvent} from "@/game/core/Input/InputEvent
 import {containsPoint} from "@/game/utils/Rect.ts";
 import {resolveDicePanelLayout} from "@/game/hud/panels/dice/DicePanelLayout.ts";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
-import {GameServerEvents} from "@/events/game/GameServerEvents.ts";
-import {GameActionEvents} from "@/events/game/GameActionEvents.ts";
+import {GameServerEvents} from "@/game/dto/events/GameServerEvents.ts";
+import {GameActionEvents} from "@/game/dto/events/GameActionEvents.ts";
 
 export class DicePanel {
     private die1: DieState = { value: null };

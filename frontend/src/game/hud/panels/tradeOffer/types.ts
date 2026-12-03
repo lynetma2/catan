@@ -1,19 +1,9 @@
 import type {Rect} from "@/game/utils/Rect.ts";
 import type {ResourceCard} from "@/game/hud/panels/resource/types.ts";
 import {type Resource, ResourceType} from "@/game/core/types.ts";
+import { TradeOfferResponseKind, type TradeOfferDTO, type TradePlayerResponse } from "@/game/dto/trade/TradeOfferDTO.ts";
+export { TradeOfferResponseKind, type TradeOfferDTO, type TradePlayerResponse };
 
-export interface TradeOfferDTO {
-    tradeOfferId: string;
-    tradeOwnerId: string;
-    wantedResources: ResourceType[];
-    offeredResources: Resource[];
-    playerResponses: TradePlayerResponse[];
-}
-
-export interface TradePlayerResponse {
-    playerId: string;
-    response: TradeOfferResponseKind;
-}
 
 /** Raw response enriched with display data resolved from SharedState. */
 export interface PlayerResponseInput {
@@ -48,12 +38,6 @@ export enum TradeOfferIncomingButtonType {
 
 export enum TradeOfferOutgoingButtonType {
     Cancel = "cancel"
-}
-
-export enum TradeOfferResponseKind {
-    Accept = "accept",
-    Decline = "decline",
-    NoAnswer = "noAnswer"
 }
 
 export enum TradeOfferKind {

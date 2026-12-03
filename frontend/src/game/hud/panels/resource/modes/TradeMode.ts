@@ -19,7 +19,7 @@ import type {SharedState} from "@/game/core/SharedState.ts";
 import {findHitButton, findHitCard} from "@/game/hud/panels/resource/utils.ts";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
 import {GameUiEventCreators} from "@/events/game/GameUiEvents.ts";
-import {GameActionEventCreators} from "@/events/game/GameActionEvents.ts";
+import {GameActionEventCreators} from "@/game/dto/events/GameActionEvents.ts";
 
 export class TradeMode implements ResourcePanelMode<TradeModeState, string> {
     private readonly frameQueue: FrameQueue<GameEventMap>;

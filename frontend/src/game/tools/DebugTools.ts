@@ -7,8 +7,8 @@ import {type HUD} from '@/game/hud/HUD';
 import {type FrameQueue} from '@/game/core/FrameQueue';
 import {TEST_SCENARIOS} from './testData';
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
-import {GameServerEvents} from "@/events/game/GameServerEvents.ts";
-import {GameActionEvents} from "@/events/game/GameActionEvents.ts";
+import {GameServerEvents} from "@/game/dto/events/GameServerEvents.ts";
+import {GameActionEvents} from "@/game/dto/events/GameActionEvents.ts";
 import {GameUiEvents} from "@/events/game/GameUiEvents.ts";
 import type {BuildTarget, PieceType, Resource} from "@/game/core/types.ts";
 

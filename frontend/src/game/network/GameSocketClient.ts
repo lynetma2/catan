@@ -4,7 +4,7 @@ import type {FrameQueue} from "@/game/core/FrameQueue";
 import {GameSocketInboundHandler} from "@/game/network/GameSocketInboundHandler";
 import {GameSocketOutboundHandler} from "@/game/network/GameSocketOutboundHandler";
 import type {WebSocketContextValue} from "@/WebSocketContext";
-import {GameActionEvents} from "@/events/game/GameActionEvents";
+import {GameActionEvents} from "@/game/dto/events/GameActionEvents";
 
 export class GameSocketConnection {
     private readonly inbound: GameSocketInboundHandler;

@@ -12,8 +12,8 @@ import {GamePhase, PieceType} from "@/game/core/types.ts";
 import type {EventBus} from "@/game/core/EventBus";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
 import {GameUiEvents} from "@/events/game/GameUiEvents.ts";
-import {GameServerEvents} from "@/events/game/GameServerEvents.ts";
-import {GameActionEventCreators, GameActionEvents} from "@/events/game/GameActionEvents.ts";
+import {GameServerEvents} from "@/game/dto/events/GameServerEvents.ts";
+import {GameActionEventCreators, GameActionEvents} from "@/game/dto/events/GameActionEvents.ts";
 
 const ALL_BUTTONS: ButtonType[] = [
     ButtonType.putRoad,

@@ -1,6 +1,6 @@
 import {DOT_SEPARATOR, UI} from "@/events/shared/RootEventNamespaces.ts";
 import type {EventUnion} from "@/events/shared/EventTypes.ts";
-import {GAME_NAMESPACE} from "@/events/game/GameNamespace.ts";
+import {GAME_NAMESPACE} from "@/game/dto/events/GameNamespace.ts";
 import type {PieceType} from "@/game/core/types.ts";
 
 export const GAME_UI = `${UI}${DOT_SEPARATOR}${GAME_NAMESPACE}${DOT_SEPARATOR}` as const;

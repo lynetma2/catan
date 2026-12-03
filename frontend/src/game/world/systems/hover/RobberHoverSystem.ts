@@ -6,7 +6,7 @@ import {hex, type Hex} from "@/game/domain/geometry/Hex.ts";
 import type {EventBus} from "@/game/core/EventBus.ts";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
 import type {SharedState} from "@/game/core/SharedState.ts";
-import {GameServerEvents} from "@/events/game/GameServerEvents.ts";
+import {GameServerEvents} from "@/game/dto/events/GameServerEvents.ts";
 
 export interface HexTarget {
     kind: BuildTargetKind.Hex;

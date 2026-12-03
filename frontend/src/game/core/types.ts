@@ -16,6 +16,13 @@ import { DevelopmentCardType } from "@/game/domain/vocabulary/DevelopmentCardTyp
 export { DevelopmentCardType };
 import type { Resource } from "@/game/domain/player/Resource.ts";
 export type { Resource };
+export type { GameSnapshotDTO as GameSnapshot } from "@/game/dto/snapshots/GameSnapshotDTO.ts";
+export type { PlayerSnapshotDTO as PlayerSnapshot } from "@/game/dto/snapshots/PlayerSnapshotDTO.ts";
+export type { TileSnapshotDTO as TileSnapshot } from "@/game/dto/snapshots/TileSnapshotDTO.ts";
+export type { PlacementSnapshotDTO as PlacementSnapshot } from "@/game/dto/snapshots/PlacementSnapshotDTO.ts";
+export type { DevCardSnapshotDTO as DevCardSnapshot } from "@/game/dto/snapshots/DevCardSnapshotDTO.ts";
+export type { EndGameSummaryDTO as EndGameSummary } from "@/game/dto/snapshots/EndGameSummaryDTO.ts";
+export type { EndGamePlayerSummaryDTO as EndGamePlayerSummary } from "@/game/dto/snapshots/EndGamePlayerSummaryDTO.ts";
 
 export interface Player {
     id: string;
@@ -85,56 +92,6 @@ export interface HexGridState {
     tiles: Tile[];
 }
 
-export interface TileSnapshot {
-    hex: Hex;
-    kind: TileKind;
-    type: TileType;
-    number: number | null;
-    hasRobber: boolean;
-    isPort: boolean;
-    portType: PortResource | null;
-    portFacing: number | null;
-}
-
-export interface PlacementSnapshot {
-    roads: { edge: Edge; playerId: string }[];
-    settlements: { vertex: Vertex; playerId: string }[];
-    cities: { vertex: Vertex; playerId: string }[];
-}
-
-export interface PlayerSnapshot {
-    id: string;
-    name: string;
-    color: string;
-    resources: Resource[];
-    devCards: DevCardSnapshot[];
-    victoryPoints: number;
-    resCardCount: number;
-    devCardCount: number;
-    hasLongestRoad: boolean;
-    hasLargestArmy: boolean;
-    knightsUsed: number;
-    longestRoadLength: number;
-}
-
-export interface DevCardSnapshot {
-    uid: string;
-    type: DevelopmentCardType;
-    purchasedOnTurn: number;
-}
-
-export interface GameSnapshot {
-    players: PlayerSnapshot[];
-    tiles: TileSnapshot[];
-    placements: PlacementSnapshot;
-    currentPhase: GamePhase;
-    currentPlayerId: string;
-    turnNumber: number;
-    activeTradeOffers: TradeOfferDTO[];
-    diceRoll?: { values: [number, number] };
-    activeFlowState: FlowState | null;
-}
-
 export interface DiscardSession {
     mustDiscard: boolean;
     discardAmount: number;
@@ -172,17 +129,3 @@ export interface RoadBuildingFlowState {
 }
 
 export type FlowState = DiscardFlowState | StealFlowState | RoadBuildingFlowState;
-
-export interface EndGamePlayerSummary {
-    id: string;
-    name: string;
-    color: string;
-    victoryPoints: number;
-    hasLongestRoad: boolean;
-    hasLargestArmy: boolean;
-}
-
-export interface EndGameSummary {
-    winnerId: string;
-    players: EndGamePlayerSummary[];
-}

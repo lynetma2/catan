@@ -1,6 +1,6 @@
 import {DOT_SEPARATOR, SERVER} from "@/events/shared/RootEventNamespaces.ts";
 import type {DeepValues, EventUnion} from "@/events/shared/EventTypes.ts";
-import {GAME_NAMESPACE} from "@/events/game/GameNamespace.ts";
+import {GAME_NAMESPACE} from "@/game/dto/events/GameNamespace.ts";
 import {
     type DevCardSnapshot,
     type EndGameSummary,
