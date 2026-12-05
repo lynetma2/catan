@@ -23,74 +23,24 @@ export type { PlacementSnapshotDTO as PlacementSnapshot } from "@/game/dto/snaps
 export type { DevCardSnapshotDTO as DevCardSnapshot } from "@/game/dto/snapshots/DevCardSnapshotDTO.ts";
 export type { EndGameSummaryDTO as EndGameSummary } from "@/game/dto/snapshots/EndGameSummaryDTO.ts";
 export type { EndGamePlayerSummaryDTO as EndGamePlayerSummary } from "@/game/dto/snapshots/EndGamePlayerSummaryDTO.ts";
-
-export interface Player {
-    id: string;
-    name: string;
-    color: string;
-    resources: Resource[];
-    devCards: DevelopmentCardInternal[]
-    victoryPoints: number;
-}
-
-export interface DevelopmentCardId {
-    type: DevelopmentCardType;
-    uid: string;
-    playableThisTurn: boolean;
-}
-
-export interface DevelopmentCardInternal {
-    type: DevelopmentCardType;
-    uid: string;
-    purchasedOnTurn: number;
-}
-
-export type BuildTarget =
-    | { kind: BuildTargetKind.Vertex; vertex: Vertex }
-    | { kind: BuildTargetKind.Edge; edge: Edge }
-    | { kind: BuildTargetKind.Hex; hex: Hex };
-
-export interface PlacedPiece {
-    playerId: string;
-    pieceType: PieceType;
-}
-
-export interface PlacementState {
-    vertices: { vertex: Vertex; piece: PlacedPiece }[];
-    edges: { edge: Edge; piece: PlacedPiece }[];
-}
-
-export type PortResource = ResourceType | 'any';
-
-interface BaseTile {
-    hex: Hex;
-    hasRobber: boolean;
-}
-
-export interface LandTile extends BaseTile {
-    kind: TileKind.Land;
-    type: LandTileType;
-    number: number;
-}
-
-export interface DesertTile extends BaseTile {
-    kind: TileKind.Desert;
-    type: TileType.Desert;
-}
-
-export interface SeaTile extends BaseTile {
-    kind: TileKind.Sea;
-    type: TileType.Sea;
-    isPort: boolean;
-    portType: PortResource | null; // Prevents accidental 'desert' or 'sea' ports!
-    portFacing: number | null;
-}
-
-export type Tile = LandTile | DesertTile | SeaTile;
-
-export interface HexGridState {
-    tiles: Tile[];
-}
+export type { PortResource as PortResource } from "@/game/domain/tile/Tile.ts";
+export type { BaseTile as BaseTile } from "@/game/domain/tile/Tile.ts";
+export type { LandTile as LandTile } from "@/game/domain/tile/Tile.ts";
+export type { DesertTile as DesertTile } from "@/game/domain/tile/Tile.ts";
+export type { SeaTile as SeaTile } from "@/game/domain/tile/Tile.ts";
+export type { Tile as Tile } from "@/game/domain/tile/Tile.ts";
+export type { TileToResourceMap as TileToResourceMap } from "@/game/domain/tile/Tile.ts";
+export type { Player as Player } from "@/game/domain/player/Player.ts";
+export type { DevelopmentCardId as DevelopmentCardId } from "@/game/domain/player/Player.ts";
+export type { DevelopmentCardInternal as DevelopmentCardInternal } from "@/game/domain/player/Player.ts";
+export type { DiscardFlowState as DiscardFlowState } from "@/game/domain/flow/FlowState.ts";
+export type { StealFlowState as StealFlowState } from "@/game/domain/flow/FlowState.ts";
+export type { RoadBuildingFlowState as RoadBuildingFlowState } from "@/game/domain/flow/FlowState.ts";
+export type { FlowState as FlowState } from "@/game/domain/flow/FlowState.ts";
+export type { BuildTarget as BuildTarget } from "@/game/domain/board/types.ts";
+export type { PlacedPiece as PlacedPiece } from "@/game/domain/board/types.ts";
+export type { PlacementState as PlacementState } from "@/game/domain/board/types.ts";
+export type { HexGridState as HexGridState } from "@/game/domain/board/types.ts";
 
 export interface DiscardSession {
     mustDiscard: boolean;
@@ -103,29 +53,3 @@ export interface StealSession {
     candidates: string[];
 }
 
-export const TileToResourceMap: Record<LandTileType, ResourceType> = {
-    [TileType.Forest]: ResourceType.Lumber,
-    [TileType.Hills]: ResourceType.Brick,
-    [TileType.Pasture]: ResourceType.Wool,
-    [TileType.Fields]: ResourceType.Grain,
-    [TileType.Mountains]: ResourceType.Ore,
-};
-
-export interface DiscardFlowState {
-    type: "discard";
-    requiredDiscards: Record<string, number>;
-}
-
-export interface StealFlowState {
-    type: "steal";
-    retrievingPlayerId: string;
-    candidates: string[];
-}
-
-export interface RoadBuildingFlowState {
-    type: "roadBuilding";
-    roadsPlaced: number;
-    roadsRequired: number;
-}
-
-export type FlowState = DiscardFlowState | StealFlowState | RoadBuildingFlowState;
