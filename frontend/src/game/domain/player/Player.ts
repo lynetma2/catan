@@ -1,3 +1,6 @@
+import type { Resource } from "@/game/domain/player/Resource.ts";
+import type { DevelopmentCardType } from "@/game/domain/vocabulary/DevelopmentCardType.ts";
+
 export interface Player {
     id: string;
     name: string;

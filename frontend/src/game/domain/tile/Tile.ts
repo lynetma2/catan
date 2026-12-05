@@ -1,4 +1,6 @@
 import type {Hex} from "@/game/domain/geometry/Hex.ts";
+import { TileType, TileKind, type LandTileType } from "@/game/domain/vocabulary/TileType.ts";
+import { ResourceType } from "@/game/domain/vocabulary/ResourceType.ts";
 
 export type PortResource = ResourceType | 'any';
 

@@ -1,29 +1,24 @@
-// world/board/Board.ts
 import {HexGrid} from './HexGrid.ts';
 import {PlacementMap} from './PlacementMap.ts';
-import {type PlacementSnapshot, TileKind} from "@/game/core/types.ts";
 import type {Hex} from "@/game/domain/geometry/Hex.ts";
+import {type PlacementState, PieceType, TileKind} from "@/game/core/types.ts";
 
 export class Board {
-    readonly hexGrid:      HexGrid;
+    readonly hexGrid: HexGrid;
     readonly placementMap: PlacementMap;
 
     constructor() {
-        this.hexGrid      = new HexGrid();
+        this.hexGrid = new HexGrid();
         this.placementMap = new PlacementMap();
     }
 
-    loadFromSnapshot(placements: PlacementSnapshot) {
+    loadFromSnapshot(placements: PlacementState) {
         this.placementMap.clear();
-        placements.roads.forEach(r =>
-            this.placementMap.placeRoad(r.edge, r.playerId)
-        );
-        placements.settlements.forEach(s =>
-            this.placementMap.placeSettlement(s.vertex, s.playerId)
-        );
-        placements.cities.forEach(c =>
-            this.placementMap.placeCity(c.vertex, c.playerId)
-        );
+        placements.vertices.forEach(({vertex, piece}) => {
+            if (piece.pieceType === PieceType.City) this.placementMap.placeCity(vertex, piece.playerId);
+            else this.placementMap.placeSettlement(vertex, piece.playerId);
+        });
+        placements.edges.forEach(({edge, piece}) => this.placementMap.placeRoad(edge, piece.playerId));
     }
 
     getValidRobberHexes(): Hex[] {

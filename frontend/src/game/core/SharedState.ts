@@ -9,7 +9,7 @@ import {
     PieceType,
     type Player,
     type Resource,
-    type TileSnapshot
+    type Tile
 } from "@/game/core/types.ts";
 import {buildRules, DEV_CARD_COST, PIECE_COSTS, type ResourceCost} from "@/game/world/systems/build/BuildRules.ts";
 import type {Hex} from "@/game/domain/geometry/Hex.ts";
@@ -18,7 +18,7 @@ import type {Edge} from "@/game/domain/geometry/Edge.ts";
 import {Board} from "@/game/domain/board/Board.ts";
 import type {BuildRejectionReason} from "@/game/events/GameEventTypes.ts";
 import {DISCARD_RISK_THRESHOLD} from "@/game/core/GameConfigurationConstants.ts";
-
+import {tilesFromSnapshot, placementsFromSnapshot} from "@/game/mapper/GameSnapshotMapper.ts";
 
 export class SharedState {
     // ─── Readonly from outside ────────────────────────────────────────
@@ -39,9 +39,10 @@ export class SharedState {
         this.setCurrentPlayer(payload.currentPlayerId);
         this.setPlayers(payload.players);
         this.setActiveFlowState(payload.activeFlowState);
-        this.board.hexGrid.loadTiles(payload.tiles);
-        this.board.loadFromSnapshot(payload.placements);
-        const robbedHex = this.findRobbedHex(payload.tiles);
+        const tiles = tilesFromSnapshot(payload.tiles);
+        this.board.hexGrid.loadTiles(tiles);
+        this.board.loadFromSnapshot(placementsFromSnapshot(payload.placements));
+        const robbedHex = this.findRobbedHex(tiles);
         this._turnNumber = payload.turnNumber;
         if (robbedHex !== null) {
             this.setRobberHex(robbedHex);
@@ -52,9 +53,17 @@ export class SharedState {
 
     // ─── Getters ──────────────────────────────────────────────────────
 
-    get localPlayerId(): string | null { return this._localPlayerId; }
-    get currentPlayerId(): string | null { return this._currentPlayerId; }
-    get currentPhase(): GamePhase | null { return this._currentPhase; }
+    get localPlayerId(): string | null {
+        return this._localPlayerId;
+    }
+
+    get currentPlayerId(): string | null {
+        return this._currentPlayerId;
+    }
+
+    get currentPhase(): GamePhase | null {
+        return this._currentPhase;
+    }
 
     get activeFlowState(): FlowState | null {
         return this._activeFlowState;
@@ -69,7 +78,10 @@ export class SharedState {
         }
         return this._buildMode;
     }
-    get players(): ReadonlyMap<string, Player> { return this._players; }
+
+    get players(): ReadonlyMap<string, Player> {
+        return this._players;
+    }
 
     get localPlayer(): Player | null {
         if (!this.localPlayerId) return null;
@@ -164,7 +176,7 @@ export class SharedState {
 
     updateLocalPlayerResources(resources: Resource[]) {
         if (!this._localPlayerId) return;
-        this.updatePlayer(this._localPlayerId, { resources });
+        this.updatePlayer(this._localPlayerId, {resources});
     }
 
     setPlayers(players: Player[]) {
@@ -182,7 +194,7 @@ export class SharedState {
 
     updatePlayer(playerId: string, update: Partial<Player>) {
         const existing = this._players.get(playerId);
-        if (existing) this._players.set(playerId, { ...existing, ...update });
+        if (existing) this._players.set(playerId, {...existing, ...update});
     }
 
     setRobberHex(target: Hex) {
@@ -314,19 +326,25 @@ export class SharedState {
 
     getValidTargets(pieceType: PieceType | "robber", playerId: string): BuildTarget[] {
         if (pieceType === "robber") {
-            return this.board.getValidRobberHexes().map(hex => ({ kind: BuildTargetKind.Hex, hex }));
+            return this.board.getValidRobberHexes().map(hex => ({kind: BuildTargetKind.Hex, hex}));
         }
         switch (pieceType) {
             case PieceType.Settlement:
             case PieceType.City:
                 return this.board.hexGrid.getAllVertices()
-                    .filter(v => buildRules.validate(pieceType, { kind: BuildTargetKind.Vertex, vertex: v }, playerId, this) === null)
-                    .map(v => ({ kind: BuildTargetKind.Vertex, vertex: v }));
+                    .filter(v => buildRules.validate(pieceType, {
+                        kind: BuildTargetKind.Vertex,
+                        vertex: v
+                    }, playerId, this) === null)
+                    .map(v => ({kind: BuildTargetKind.Vertex, vertex: v}));
 
             case PieceType.Road:
                 return this.board.hexGrid.getAllEdges()
-                    .filter(e => buildRules.validateRoad({ kind: BuildTargetKind.Edge, edge: e }, playerId, this) === null)
-                    .map(e => ({ kind: BuildTargetKind.Edge, edge: e }));
+                    .filter(e => buildRules.validateRoad({
+                        kind: BuildTargetKind.Edge,
+                        edge: e
+                    }, playerId, this) === null)
+                    .map(e => ({kind: BuildTargetKind.Edge, edge: e}));
         }
         return [];
     }
@@ -363,10 +381,8 @@ export class SharedState {
             );
     }
 
-    private findRobbedHex(tiles: TileSnapshot[]): Hex | null {
-        for (const tile of tiles) {
-            if (tile.hasRobber) return tile.hex;
-        }
+    private findRobbedHex(tiles: Tile[]): Hex | null {
+        for (const tile of tiles) if (tile.hasRobber) return tile.hex;
         return null;
     }
 }

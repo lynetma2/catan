@@ -1,7 +1,3 @@
-import type {Hex} from "@/game/domain/geometry/Hex.ts";
-import type {Vertex} from "@/game/domain/geometry/Vertex.ts";
-import type {Edge} from "@/game/domain/geometry/Edge.ts";
-import type {TradeOfferDTO} from "../hud/panels/tradeOffer/types";
 import { ResourceType } from "@/game/domain/vocabulary/ResourceType.ts";
 export { ResourceType };
 import { PieceType } from "@/game/domain/vocabulary/PieceType.ts";
@@ -29,7 +25,7 @@ export type { LandTile as LandTile } from "@/game/domain/tile/Tile.ts";
 export type { DesertTile as DesertTile } from "@/game/domain/tile/Tile.ts";
 export type { SeaTile as SeaTile } from "@/game/domain/tile/Tile.ts";
 export type { Tile as Tile } from "@/game/domain/tile/Tile.ts";
-export type { TileToResourceMap as TileToResourceMap } from "@/game/domain/tile/Tile.ts";
+export { TileToResourceMap as TileToResourceMap } from "@/game/domain/tile/Tile.ts";
 export type { Player as Player } from "@/game/domain/player/Player.ts";
 export type { DevelopmentCardId as DevelopmentCardId } from "@/game/domain/player/Player.ts";
 export type { DevelopmentCardInternal as DevelopmentCardInternal } from "@/game/domain/player/Player.ts";

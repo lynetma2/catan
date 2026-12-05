@@ -1,29 +1,16 @@
-// world/board/HexGrid.ts
 import {hex, type Hex} from '@/game/domain/geometry/Hex.ts';
 import {vertex, type Vertex} from '@/game/domain/geometry/Vertex.ts';
 import {edge, type Edge} from '@/game/domain/geometry/Edge.ts';
-import {
-    type HexGridState,
-    type LandTile,
-    type LandTileType,
-    type Tile,
-    TileKind,
-    type TileSnapshot,
-    TileType
-} from "@/game/core/types.ts";
+import {type HexGridState, type LandTile, type Tile, TileKind} from "@/game/core/types.ts";
 
 export class HexGrid {
     private tiles: Map<string, Tile> = new Map();
 
     // ─── Setup ────────────────────────────────────────────────────────
 
-    // Called once from GAME_STATE_LOADED
-    loadTiles(snapshots: TileSnapshot[]) {
+    loadTiles(tiles: Tile[]) {
         this.tiles.clear();
-        snapshots.forEach(snapshot => {
-            const tile = tileFromSnapshot(snapshot);
-            this.tiles.set(this.hexKey(tile.hex), tile);
-        });
+        tiles.forEach(tile => this.tiles.set(this.hexKey(tile.hex), tile));
     }
 
     // ─── Queries used by HoverSystem ─────────────────────────────────
@@ -104,6 +91,7 @@ export class HexGrid {
         return Array.from(this.tiles.values())
             .filter((t): t is LandTile => t.kind === 'land' && t.number === number && !t.hasRobber);
     }
+
     // ─── Queries used by SharedState and BuildRules ─────────────────
 
     getTile(hex: Hex): Tile | null {
@@ -111,7 +99,9 @@ export class HexGrid {
     }
 
     moveRobber(hex: Hex) {
-        this.tiles.forEach(t => { t.hasRobber = false; });
+        this.tiles.forEach(t => {
+            t.hasRobber = false;
+        });
         const tile = this.tiles.get(this.hexKey(hex));
         if (tile) tile.hasRobber = true;
     }
@@ -119,46 +109,12 @@ export class HexGrid {
     // ─── State for renderer ───────────────────────────────────────────
 
     getState(): HexGridState {
-        return { tiles: Array.from(this.tiles.values()) };
+        return {tiles: Array.from(this.tiles.values())};
     }
 
     // ─── Private ──────────────────────────────────────────────────────
 
     private hexKey(hex: Hex): string {
         return `${hex.q},${hex.r},${hex.s}`;
-    }
-}
-
-export function tileFromSnapshot(snapshot: TileSnapshot): Tile {
-    const base = {
-        hex:       snapshot.hex,
-        hasRobber: snapshot.hasRobber,
-    };
-
-    switch (snapshot.kind) {
-        case TileKind.Land:
-            return {
-                ...base,
-                kind:   TileKind.Land,
-                type:   snapshot.type as LandTileType,
-                number: snapshot.number!,
-            };
-
-        case TileKind.Desert:
-            return {
-                ...base,
-                kind: TileKind.Desert,
-                type: TileType.Desert,
-            };
-
-        case TileKind.Sea:
-            return {
-                ...base,
-                kind:     TileKind.Sea,
-                type:     TileType.Sea,
-                isPort:   snapshot.isPort,
-                portType: snapshot.portType,
-                portFacing: snapshot.portFacing,
-            };
     }
 }
