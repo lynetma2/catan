@@ -1,5 +1,5 @@
 // dev/DebugTools.ts
-import {type SharedState} from '@/game/core/SharedState';
+import {type GameState} from '@/game/state/GameState';
 import {type Camera} from '@/game/core/Camera';
 import {type ResolutionManager} from '@/game/core/ResolutionManager';
 import {type World} from '@/game/world/World';
@@ -169,7 +169,7 @@ const DEBUG_EVENT_TEMPLATES: Record<string, DebugEventTemplate> = {
 
 export class DebugTools {
     constructor(
-        private readonly shared:     SharedState,
+        private readonly shared:     GameState,
         private readonly camera:     Camera,
         private readonly resolution: ResolutionManager,
         private readonly world:      World,
@@ -258,7 +258,7 @@ export class DebugTools {
     }
 
     private debugShared() {
-        console.group('%c[DEBUG] SharedState', 'color: #50c050; font-weight: bold');
+        console.group('%c[DEBUG] GameState', 'color: #50c050; font-weight: bold');
         console.log('localPlayerId:     ', this.shared.localPlayerId);
         console.log('currentPlayerId:   ', this.shared.currentPlayerId);
         console.log('currentPhase:      ', this.shared.currentPhase);

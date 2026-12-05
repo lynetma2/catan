@@ -1,7 +1,7 @@
 import {InputType, isPointerEvent, type NormalizedInputEvent} from "@/game/core/Input/InputEvent.ts";
 import {type ResolutionManager} from "@/game/core/ResolutionManager.ts";
 import type {FrameQueue} from "@/game/core/FrameQueue.ts";
-import type {SharedState} from "@/game/core/SharedState.ts";
+import type {GameState} from "@/game/state/GameState.ts";
 import {
     TradeOfferKind,
     TradeOfferOutgoingButtonType,
@@ -28,7 +28,7 @@ export class TradeOfferOutgoingPanel extends TradeOfferBasePanel<TradeOfferOutgo
     constructor(
         protected readonly resolution: ResolutionManager,
         protected readonly frameQueue: FrameQueue<GameEventMap>,
-        protected readonly sharedState: SharedState,
+        protected readonly sharedState: GameState,
         data: TradeOfferPanelData,
     ) {
         super(resolution, frameQueue, sharedState, data);

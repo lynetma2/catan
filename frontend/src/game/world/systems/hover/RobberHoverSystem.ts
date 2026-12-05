@@ -5,7 +5,7 @@ import type {Vec2} from "@/game/utils/Vec2.ts";
 import {hex, type Hex} from "@/game/domain/geometry/Hex.ts";
 import type {EventBus} from "@/game/core/EventBus.ts";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
-import type {SharedState} from "@/game/core/SharedState.ts";
+import type {GameState} from "@/game/state/GameState.ts";
 import {GameServerEvents} from "@/game/dto/events/GameServerEvents.ts";
 
 export interface HexTarget {
@@ -26,11 +26,11 @@ export class RobberHoverSystem {
 
     constructor(
         private readonly camera: Camera,
-        private readonly shared: SharedState,
+        private readonly shared: GameState,
         bus: EventBus<GameEventMap>,
     ) {
         // Robber hover owns its phase subscription — no build.enter/exit concern here.
-        // On phase change, SharedState is already updated, so mustPlaceRobber is current.
+        // On phase change, GameState is already updated, so mustPlaceRobber is current.
         bus.on(GameServerEvents.state.phase.change.success, (payload) => this.onPhaseChanged(payload.phase));
     }
 

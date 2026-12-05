@@ -92,7 +92,7 @@ export class HexGrid {
             .filter((t): t is LandTile => t.kind === 'land' && t.number === number && !t.hasRobber);
     }
 
-    // ─── Queries used by SharedState and BuildRules ─────────────────
+    // ─── Queries used by GameState and BuildRules ─────────────────
 
     getTile(hex: Hex): Tile | null {
         return this.tiles.get(this.hexKey(hex)) ?? null;

@@ -6,7 +6,7 @@ import {
 import {InputType, type NormalizedInputEvent} from "@/game/core/Input/InputEvent.ts";
 import type {FrameQueue} from "@/game/core/FrameQueue.ts";
 import type {ResolutionManager} from "@/game/core/ResolutionManager.ts";
-import type {SharedState} from "@/game/core/SharedState.ts";
+import type {GameState} from "@/game/state/GameState.ts";
 import {resolveBrowseHandCards} from "@/game/hud/panels/resource/Layout/ResourceCardLayout.ts";
 import {resolveHandPanelBounds} from "@/game/hud/panels/resource/Layout/ResourcePanelLayout.ts";
 import {GameUiEventCreators} from "@/events/game/GameUiEvents.ts";
@@ -19,10 +19,10 @@ import {GameActionEventCreators} from "@/game/dto/events/GameActionEvents.ts";
 export class BrowseMode implements ResourcePanelMode<BrowseModeState> {
     private readonly frameQueue: FrameQueue<GameEventMap>;
     private readonly resolution: ResolutionManager;
-    private readonly sharedState: SharedState;
+    private readonly sharedState: GameState;
     private hoveredCardId: string | null = null;
 
-    constructor(frameQueue: FrameQueue<GameEventMap>, resolution: ResolutionManager, sharedState: SharedState) {
+    constructor(frameQueue: FrameQueue<GameEventMap>, resolution: ResolutionManager, sharedState: GameState) {
         this.frameQueue = frameQueue;
         this.resolution = resolution;
         this.sharedState = sharedState;

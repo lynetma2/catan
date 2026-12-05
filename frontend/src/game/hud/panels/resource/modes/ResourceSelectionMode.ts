@@ -13,7 +13,7 @@ import {
     TradePanelKind
 } from "@/game/hud/panels/resource/types.ts";
 import type {Vec2} from "@/game/utils/Vec2.ts";
-import type {SharedState} from "@/game/core/SharedState.ts";
+import type {GameState} from "@/game/state/GameState.ts";
 import {findHitButton, findHitCard} from "@/game/hud/panels/resource/utils.ts";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
 import {
@@ -35,7 +35,7 @@ export interface ResourceSelectionArgs {
 export class ResourceSelectionMode implements ResourcePanelMode<ResourceSelectionState, ResourceSelectionArgs> {
     private readonly frameQueue: FrameQueue<GameEventMap>;
     private readonly resolution: ResolutionManager;
-    private readonly sharedState: SharedState;
+    private readonly sharedState: GameState;
 
     private requiredCount: number = 1;
     private usedCardId: string;
@@ -43,7 +43,7 @@ export class ResourceSelectionMode implements ResourcePanelMode<ResourceSelectio
     private hoveredButton: TradeButtonType | null = null;
     private hoveredCardId: string | null = null;
 
-    constructor(frameQueue: FrameQueue<GameEventMap>, resolution: ResolutionManager, sharedState: SharedState) {
+    constructor(frameQueue: FrameQueue<GameEventMap>, resolution: ResolutionManager, sharedState: GameState) {
         this.frameQueue = frameQueue;
         this.resolution = resolution;
         this.sharedState = sharedState;

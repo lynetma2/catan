@@ -1,6 +1,6 @@
 import type {InputLayer} from "@/game/core/Input/types.ts";
 import type {Camera} from "@/game/core/Camera.ts";
-import type {SharedState} from "@/game/core/SharedState.ts";
+import type {GameState} from "@/game/state/GameState.ts";
 import type {EventBus} from "@/game/core/EventBus.ts";
 import type {FrameQueue} from "@/game/core/FrameQueue.ts";
 import {type BuildTarget, BuildTargetKind, GamePhase, type GameSnapshot, PieceType} from "@/game/core/types.ts";
@@ -27,7 +27,7 @@ export class World implements InputLayer {
     constructor(
         private readonly bus: EventBus<GameEventMap>,
         private readonly frameQueue: FrameQueue<GameEventMap>,
-        private readonly shared: SharedState,
+        private readonly shared: GameState,
         private readonly camera: Camera,
     ) {
         this.buildHoverSystem = new BuildHoverSystem(camera, shared, bus);

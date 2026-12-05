@@ -4,7 +4,7 @@
 
 import {type BuildTarget, PieceType, ResourceType} from "@/game/core/types.ts";
 import {BuildRejectionReason} from "@/game/events/GameEventTypes.ts";
-import type {SharedState} from "@/game/core/SharedState.ts";
+import type {GameState} from "@/game/state/GameState.ts";
 
 export type ResourceCost = Partial<Record<ResourceType, number>>;
 
@@ -28,7 +28,7 @@ export const buildRules = {
         pieceType: PieceType,
         target:    BuildTarget,
         playerId:  string,
-        shared:    SharedState,
+        shared:    GameState,
     ): BuildRejectionReason | null => {
         if (!shared.isPlayersTurn(playerId))       return BuildRejectionReason.NOT_YOUR_TURN;
         if (!shared.isBuildingPhase &&
@@ -49,7 +49,7 @@ export const buildRules = {
     validateSettlement: (
         target:   BuildTarget,
         playerId: string,
-        shared:   SharedState,
+        shared:   GameState,
     ): BuildRejectionReason | null => {
         if (target.kind !== 'vertex')                                   return BuildRejectionReason.INVALID_LOCATION;
         if (!shared.board.hexGrid.isValidVertex(target.vertex))        return BuildRejectionReason.INVALID_LOCATION;
@@ -63,7 +63,7 @@ export const buildRules = {
     validateCity: (
         target:   BuildTarget,
         playerId: string,
-        shared:   SharedState,
+        shared:   GameState,
     ): BuildRejectionReason | null => {
         if (target.kind !== 'vertex')                                   return BuildRejectionReason.INVALID_LOCATION;
         if (!shared.board.hexGrid.isValidVertex(target.vertex))        return BuildRejectionReason.INVALID_LOCATION;
@@ -74,7 +74,7 @@ export const buildRules = {
     validateRoad: (
         target:   BuildTarget,
         playerId: string,
-        shared:   SharedState,
+        shared:   GameState,
     ): BuildRejectionReason | null => {
         if (target.kind !== 'edge')                                     return BuildRejectionReason.INVALID_LOCATION;
         if (!shared.board.hexGrid.isValidEdge(target.edge))            return BuildRejectionReason.INVALID_LOCATION;

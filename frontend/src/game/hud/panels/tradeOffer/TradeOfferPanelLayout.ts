@@ -205,7 +205,7 @@ function resolveSpacing(
     return (panelWidth - card.w) / Math.max(count - 1, 1);
 }
 
-// ─── Player responses (chips row, player colors from SharedState) ─────
+// ─── Player responses (chips row, player colors from GameState) ─────
 export function resolvePlayerResponses(
     panel_bounds: Rect,
     playerResponses: PlayerResponseInput[],

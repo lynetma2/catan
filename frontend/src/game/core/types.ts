@@ -20,7 +20,6 @@ export type { DevCardSnapshotDTO as DevCardSnapshot } from "@/game/dto/snapshots
 export type { EndGameSummaryDTO as EndGameSummary } from "@/game/dto/snapshots/EndGameSummaryDTO.ts";
 export type { EndGamePlayerSummaryDTO as EndGamePlayerSummary } from "@/game/dto/snapshots/EndGamePlayerSummaryDTO.ts";
 export type { PortResource as PortResource } from "@/game/domain/tile/Tile.ts";
-export type { BaseTile as BaseTile } from "@/game/domain/tile/Tile.ts";
 export type { LandTile as LandTile } from "@/game/domain/tile/Tile.ts";
 export type { DesertTile as DesertTile } from "@/game/domain/tile/Tile.ts";
 export type { SeaTile as SeaTile } from "@/game/domain/tile/Tile.ts";
@@ -29,10 +28,10 @@ export { TileToResourceMap as TileToResourceMap } from "@/game/domain/tile/Tile.
 export type { Player as Player } from "@/game/domain/player/Player.ts";
 export type { DevelopmentCardId as DevelopmentCardId } from "@/game/domain/player/Player.ts";
 export type { DevelopmentCardInternal as DevelopmentCardInternal } from "@/game/domain/player/Player.ts";
-export type { DiscardFlowState as DiscardFlowState } from "@/game/domain/flow/FlowState.ts";
-export type { StealFlowState as StealFlowState } from "@/game/domain/flow/FlowState.ts";
-export type { RoadBuildingFlowState as RoadBuildingFlowState } from "@/game/domain/flow/FlowState.ts";
-export type { FlowState as FlowState } from "@/game/domain/flow/FlowState.ts";
+export type { DiscardFlow as DiscardFlow } from "@/game/domain/flow/SubFlow.ts";
+export type { StealFlow as StealFlow } from "@/game/domain/flow/SubFlow.ts";
+export type { RoadBuildingFlow as RoadBuildingFlow } from "@/game/domain/flow/SubFlow.ts";
+export type { SubFlow as SubFlow } from "@/game/domain/flow/SubFlow.ts";
 export type { BuildTarget as BuildTarget } from "@/game/domain/board/types.ts";
 export type { PlacedPiece as PlacedPiece } from "@/game/domain/board/types.ts";
 export type { PlacementState as PlacementState } from "@/game/domain/board/types.ts";

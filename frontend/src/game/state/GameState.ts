@@ -3,7 +3,7 @@ import {
     BuildTargetKind,
     type DevCardSnapshot,
     type DevelopmentCardId,
-    type FlowState,
+    type SubFlow,
     GamePhase,
     type GameSnapshot,
     PieceType,
@@ -20,7 +20,7 @@ import type {BuildRejectionReason} from "@/game/events/GameEventTypes.ts";
 import {DISCARD_RISK_THRESHOLD} from "@/game/core/GameConfigurationConstants.ts";
 import {tilesFromSnapshot, placementsFromSnapshot} from "@/game/mapper/GameSnapshotMapper.ts";
 
-export class SharedState {
+export class GameState {
     // ─── Readonly from outside ────────────────────────────────────────
     // Private backing fields — only mutated through methods below
     private _localPlayerId: string | null = null;
@@ -29,11 +29,11 @@ export class SharedState {
     private _buildMode: PieceType | null = null;
     private readonly _players: Map<string, Player> = new Map();
     private _robberHex: Hex | null = null;
-    private _activeFlowState: FlowState | null = null;
+    private _activeFlowState: SubFlow | null = null;
     private _turnNumber: number = 0;
     readonly board: Board = new Board();
 
-    // core/SharedState.ts
+    // core/GameState.ts
     loadFromSnapshot(payload: GameSnapshot, localPlayerId: string) {
         this.setCurrentPhase(payload.currentPhase);
         this.setCurrentPlayer(payload.currentPlayerId);
@@ -65,7 +65,7 @@ export class SharedState {
         return this._currentPhase;
     }
 
-    get activeFlowState(): FlowState | null {
+    get activeFlowState(): SubFlow | null {
         return this._activeFlowState;
     }
 
@@ -184,7 +184,7 @@ export class SharedState {
         players.forEach(p => this._players.set(p.id, p));
     }
 
-    setActiveFlowState(state: FlowState | null) {
+    setActiveFlowState(state: SubFlow | null) {
         this._activeFlowState = state;
     }
 

@@ -5,7 +5,7 @@ import type {Vec2} from "@/game/utils/Vec2.ts";
 import {hex} from "@/game/domain/geometry/Hex.ts";
 import {vertex, type Vertex} from "@/game/domain/geometry/Vertex.ts";
 import {edge, type Edge} from "@/game/domain/geometry/Edge.ts";
-import type {SharedState} from "@/game/core/SharedState.ts";
+import type {GameState} from "@/game/state/GameState.ts";
 import type {EventBus} from "@/game/core/EventBus.ts";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
 import {GameUiEvents} from "@/events/game/GameUiEvents.ts";
@@ -27,7 +27,7 @@ export class BuildHoverSystem {
 
     constructor(
         private readonly camera: Camera,
-        private readonly shared: SharedState,
+        private readonly shared: GameState,
         bus: EventBus<GameEventMap>,
     ) {
         // Build hover owns its own subscriptions — World doesn't need to forward these.

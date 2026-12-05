@@ -6,7 +6,7 @@ import {
     type ResourcePanelModeState,
     TradePanelKind
 } from "@/game/hud/panels/resource/types.ts";
-import type {SharedState} from "@/game/core/SharedState.ts";
+import type {GameState} from "@/game/state/GameState.ts";
 import type {ResolutionManager} from "@/game/core/ResolutionManager.ts";
 import type {EventBus} from "@/game/core/EventBus.ts";
 import type {FrameQueue} from "@/game/core/FrameQueue.ts";
@@ -25,7 +25,7 @@ export class ResourcePanelManager {
     private mode: ResourcePanelMode<ResourcePanelModeState>;
 
     constructor(
-        public readonly shared: SharedState,
+        public readonly shared: GameState,
         public readonly resolution: ResolutionManager,
         public readonly bus: EventBus<GameEventMap>,
         private readonly frameQueue: FrameQueue<GameEventMap>,

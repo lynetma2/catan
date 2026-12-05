@@ -3,7 +3,7 @@ import {TileRenderer} from "@/game/rendering/world/TileRenderer.ts";
 import type {Camera} from "@/game/core/Camera.ts";
 import {DEFAULT_WORLD_THEME, type WorldTheme} from "@/game/rendering/world/WorldTheme.ts";
 import type {WorldState} from "@/game/world/types.ts";
-import type {SharedState} from "@/game/core/SharedState.ts";
+import type {GameState} from "@/game/state/GameState.ts";
 import {BuildTargetKind, TileKind} from "@/game/core/types.ts";
 import {BuildHoverRenderer} from "@/game/rendering/world/hover/BuildHoverRenderer.ts";
 import {RobberHoverRenderer} from "@/game/rendering/world/hover/RobberHoverRenderer.ts";
@@ -18,7 +18,7 @@ export class WorldRenderer {
     constructor(
         private readonly ctx:    CanvasRenderingContext2D,
         private readonly camera: Camera,
-        private sharedState: SharedState,
+        private sharedState: GameState,
         theme:  WorldTheme = DEFAULT_WORLD_THEME,
     ) {
         const playerColor: PlayerColorLookup = (playerId) =>

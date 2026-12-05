@@ -3,7 +3,7 @@ import {FrameQueue} from "@/game/core/FrameQueue.ts";
 import {EventBus} from "@/game/core/EventBus.ts";
 import {HUD} from "@/game/hud/HUD.ts";
 import {HudRenderer} from "@/game/rendering/hud/HUDRenderer.ts";
-import {SharedState} from "@/game/core/SharedState.ts";
+import {GameState} from "@/game/state/GameState.ts";
 import {ResolutionManager} from "@/game/core/ResolutionManager.ts";
 import {Camera} from "@/game/core/Camera.ts";
 import {layout} from "@/game/utils/HexGeometry/Layout.ts";
@@ -12,7 +12,7 @@ import {createTestGameState, TEST_SCENARIOS} from "@/game/tools/testData.ts";
 import {World} from "@/game/world/World.ts";
 import {WorldRenderer} from "@/game/rendering/world/WorldRenderer.ts";
 import type {GameSnapshot} from "@/game/core/types.ts";
-import {SharedStateManager} from "@/game/core/SharedStateManager.ts";
+import {GameEventApplier} from "@/game/state/GameEventApplier.ts";
 import {DebugTools} from "@/game/tools/DebugTools.ts";
 import {GameSocketConnection} from "@/game/network/GameSocketClient.ts";
 import type {WebSocketContextValue} from "@/WebSocketContext.ts";
@@ -24,8 +24,8 @@ const DEV_MODE = import.meta.env.DEV;
 export class Game {
     private readonly bus: EventBus<GameEventMap>
     private readonly frameQueue: FrameQueue<GameEventMap>;
-    private readonly sharedState: SharedState;
-    private readonly sharedManager: SharedStateManager;
+    private readonly sharedState: GameState;
+    private readonly sharedManager: GameEventApplier;
     private readonly connection: GameSocketConnection;
 
     private readonly resolution: ResolutionManager;
@@ -50,9 +50,9 @@ export class Game {
         this.gameId = gameId;
         this.bus = new EventBus<GameEventMap>();
         this.frameQueue = new FrameQueue<GameEventMap>();
-        this.sharedState = new SharedState();
+        this.sharedState = new GameState();
         this.resolution  = new ResolutionManager(canvas);
-        this.sharedManager = new SharedStateManager(this.bus, this.sharedState);
+        this.sharedManager = new GameEventApplier(this.bus, this.sharedState);
         this.connection = new GameSocketConnection(this.gameId, ws, this.bus, this.frameQueue);
 
         this.sharedState.setLocalPlayerId(localPlayerId);

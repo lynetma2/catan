@@ -1,7 +1,7 @@
 // hud/HUD.ts
 import {type EventBus} from '@/game/core/EventBus';
 import {type FrameQueue} from '@/game/core/FrameQueue';
-import {type SharedState} from '@/game/core/SharedState';
+import {type GameState} from '@/game/state/GameState';
 import {type ResolutionManager} from '@/game/core/ResolutionManager';
 import {BuildPanel} from './panels/build/BuildPanel.ts';
 import type {InputLayer} from "@/game/core/Input/types.ts";
@@ -30,7 +30,7 @@ export class HUD implements InputLayer {
 
     constructor(
         private readonly bus:        EventBus,
-        private readonly shared:     SharedState,
+        private readonly shared:     GameState,
         frameQueue: FrameQueue,
         resolution: ResolutionManager,
         camera: Camera,

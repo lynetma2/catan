@@ -2,7 +2,7 @@
 import type {DicePanelState, DieState} from "@/game/hud/panels/dice/types.ts";
 import type {EventBus} from "@/game/core/EventBus.ts";
 import type {FrameQueue} from "@/game/core/FrameQueue.ts";
-import type {SharedState} from "@/game/core/SharedState.ts";
+import type {GameState} from "@/game/state/GameState.ts";
 import type {ResolutionManager} from "@/game/core/ResolutionManager.ts";
 import {InputType, type NormalizedInputEvent} from "@/game/core/Input/InputEvent.ts";
 import {containsPoint} from "@/game/utils/Rect.ts";
@@ -20,7 +20,7 @@ export class DicePanel {
     constructor(
         private readonly bus: EventBus<GameEventMap>,
         private readonly frameQueue: FrameQueue<GameEventMap>,
-        private readonly shared: SharedState,
+        private readonly shared: GameState,
         private readonly resolution: ResolutionManager,
     ) {
         this.subscribeToEvents();

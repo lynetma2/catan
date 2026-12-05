@@ -1,7 +1,7 @@
 // hud/panels/build/BuildPanel.ts
 import {ButtonType} from "@/game/hud/types.ts";
 import type {FrameQueue} from "@/game/core/FrameQueue.ts";
-import type {SharedState} from "@/game/core/SharedState.ts";
+import type {GameState} from "@/game/state/GameState.ts";
 import type {ResolutionManager} from "@/game/core/ResolutionManager.ts";
 import {GameKey, InputType, type NormalizedInputEvent} from "@/game/core/Input/InputEvent.ts";
 import type {BuildPanelState} from "@/game/hud/panels/build/types.ts";
@@ -30,7 +30,7 @@ export class BuildPanel {
 
     constructor(
         private readonly frameQueue: FrameQueue<GameEventMap>,
-        private readonly sharedState: SharedState,
+        private readonly sharedState: GameState,
         private readonly resolution: ResolutionManager,
         private readonly bus: EventBus<GameEventMap>,
     ) {

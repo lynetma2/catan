@@ -1,6 +1,6 @@
 // hud/panels/overview/PlayerOverviewPanel.ts
 import {EventBus} from '@/game/core/EventBus';
-import {SharedState} from '@/game/core/SharedState';
+import {GameState} from '@/game/state/GameState';
 import {
     resolveOverviewPanelBounds,
     resolvePlayerRows,
@@ -20,7 +20,7 @@ export class PlayerOverviewPanel {
 
     constructor(
         private readonly bus: EventBus<GameEventMap>,
-        private readonly shared: SharedState,
+        private readonly shared: GameState,
         private readonly resolution: ResolutionManager,
     ) {
         this.subscribeToEvents();

@@ -5,7 +5,7 @@ import { TradeOfferResponseKind, type TradeOfferDTO, type TradePlayerResponse } 
 export { TradeOfferResponseKind, type TradeOfferDTO, type TradePlayerResponse };
 
 
-/** Raw response enriched with display data resolved from SharedState. */
+/** Raw response enriched with display data resolved from GameState. */
 export interface PlayerResponseInput {
     playerId: string;
     response: TradeOfferResponseKind;

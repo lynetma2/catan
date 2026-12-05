@@ -1,6 +1,6 @@
 // hud/panels/robberSteal/RobberStealPanel.ts
 import type {FrameQueue} from "@/game/core/FrameQueue.ts";
-import type {SharedState} from "@/game/core/SharedState.ts";
+import type {GameState} from "@/game/state/GameState.ts";
 import type {Camera} from "@/game/core/Camera.ts";
 import type {EventBus} from "@/game/core/EventBus.ts";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
@@ -23,7 +23,7 @@ export class RobberStealPanel {
     constructor(
         private readonly bus: EventBus<GameEventMap>,
         private readonly frameQueue: FrameQueue<GameEventMap>,
-        private readonly sharedState: SharedState,
+        private readonly sharedState: GameState,
         private readonly camera: Camera,
     ) {
         this.subscribeToEvents();

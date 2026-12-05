@@ -1,6 +1,6 @@
 // hud/panels/tradeOffer/TradeOfferManager.ts
 import {type EventBus} from '@/game/core/EventBus';
-import {type SharedState} from '@/game/core/SharedState';
+import {type GameState} from '@/game/state/GameState';
 import {InputType, type NormalizedInputEvent} from '@/game/core/Input/InputEvent';
 import {type ResolutionManager} from '@/game/core/ResolutionManager';
 import {containsPoint} from '@/game/utils/Rect';
@@ -26,7 +26,7 @@ export class TradeOfferManager {
 
     constructor(
         private readonly bus: EventBus<GameEventMap>,
-        private readonly shared: SharedState,
+        private readonly shared: GameState,
         private readonly frameQueue: FrameQueue<GameEventMap>,
         private readonly resolution: ResolutionManager,
     ) {

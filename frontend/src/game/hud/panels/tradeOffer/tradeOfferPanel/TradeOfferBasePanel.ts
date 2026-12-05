@@ -1,7 +1,7 @@
 import {type NormalizedInputEvent} from "@/game/core/Input/InputEvent.ts";
 import {type ResolutionManager} from "@/game/core/ResolutionManager.ts";
 import type {FrameQueue} from "@/game/core/FrameQueue.ts";
-import type {SharedState} from "@/game/core/SharedState.ts";
+import type {GameState} from "@/game/state/GameState.ts";
 import {
     type PlayerResponseInput,
     type TradeOfferPanelData,
@@ -21,7 +21,7 @@ export abstract class TradeOfferBasePanel<TState> {
     constructor(
         protected readonly resolution: ResolutionManager,
         protected readonly frameQueue: FrameQueue<GameEventMap>,
-        protected readonly sharedState: SharedState,
+        protected readonly sharedState: GameState,
         data: TradeOfferPanelData,
     ) {
         this.tradeOfferId = data.tradeOfferId;
@@ -39,7 +39,7 @@ export abstract class TradeOfferBasePanel<TState> {
     }
 
     /**
-     * Maps raw responses to display-ready inputs using SharedState —
+     * Maps raw responses to display-ready inputs using GameState —
      * the same source of truth the overview panel uses.
      */
     protected resolvePlayerResponseInputs(): PlayerResponseInput[] {

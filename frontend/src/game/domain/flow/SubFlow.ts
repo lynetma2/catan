@@ -1,18 +1,18 @@
-export interface DiscardFlowState {
+export interface DiscardFlow {
     type: "discard";
     requiredDiscards: Record<string, number>;
 }
 
-export interface StealFlowState {
+export interface StealFlow {
     type: "steal";
     retrievingPlayerId: string;
     candidates: string[];
 }
 
-export interface RoadBuildingFlowState {
+export interface RoadBuildingFlow {
     type: "roadBuilding";
     roadsPlaced: number;
     roadsRequired: number;
 }
 
-export type FlowState = DiscardFlowState | StealFlowState | RoadBuildingFlowState;
+export type SubFlow = DiscardFlow | StealFlow | RoadBuildingFlow;

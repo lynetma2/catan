@@ -1,15 +1,15 @@
-// core/SharedStateManager.ts
-import type {SharedState} from "@/game/core/SharedState.ts";
+// core/GameEventApplier.ts
+import type {GameState} from "@/game/state/GameState.ts";
 import {EventBus} from "@/game/core/EventBus.ts";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
 import {GameServerEvents} from "@/game/dto/events/GameServerEvents.ts";
 import {GameUiEvents} from "@/events/game/GameUiEvents.ts";
-import {GamePhase, type Resource, type StealFlowState} from "@/game/core/types.ts";
+import {GamePhase, type Resource, type StealFlow} from "@/game/core/types.ts";
 
-export class SharedStateManager {
+export class GameEventApplier {
     constructor(
         private readonly bus: EventBus<GameEventMap>,
-        private readonly shared: SharedState,
+        private readonly shared: GameState,
     ) {
         this.subscribeToEvents();
     }
@@ -61,7 +61,7 @@ export class SharedStateManager {
     }
 
     private onStealTargetRequired(payload: GameEventMap[typeof GameServerEvents.robber.stealTargetRequired.success]) {
-        const state: StealFlowState = {
+        const state: StealFlow = {
             type: "steal",
             retrievingPlayerId: payload.retrievingPlayerId,
             candidates: payload.candidates

@@ -9,7 +9,7 @@ import {
 } from "@/game/hud/panels/tradeOffer/types.ts";
 import type {ResolutionManager} from "@/game/core/ResolutionManager.ts";
 import type {FrameQueue} from "@/game/core/FrameQueue.ts";
-import type {SharedState} from "@/game/core/SharedState.ts";
+import type {GameState} from "@/game/state/GameState.ts";
 import {TradeOfferBasePanel} from "@/game/hud/panels/tradeOffer/tradeOfferPanel/TradeOfferBasePanel.ts";
 import {
     resolvePlayerResponses,
@@ -29,7 +29,7 @@ export class TradeOfferIncomingPanel extends TradeOfferBasePanel<TradeOfferIncom
     constructor(
         protected readonly resolution: ResolutionManager,
         protected readonly frameQueue: FrameQueue<GameEventMap>,
-        protected readonly sharedState: SharedState,
+        protected readonly sharedState: GameState,
         data: TradeOfferPanelData,
     ) {
         super(resolution, frameQueue, sharedState, data);

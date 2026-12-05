@@ -1,12 +1,12 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { SharedState } from './SharedState';
-import { GamePhase, PieceType, TileKind, TileType } from './types';
+import { GameState } from './GameState';
+import { GamePhase, PieceType, TileKind, TileType } from '../core/types.ts';
 
-describe('SharedState Rich Domain Model', () => {
-    let shared: SharedState;
+describe('GameState Rich Domain Model', () => {
+    let shared: GameState;
 
     beforeEach(() => {
-        shared = new SharedState();
+        shared = new GameState();
         shared.setLocalPlayerId('p1');
         shared.setCurrentPlayer('p1');
         shared.setCurrentPhase(GamePhase.PostRoll);
