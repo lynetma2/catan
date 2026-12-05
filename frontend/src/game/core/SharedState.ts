@@ -15,7 +15,7 @@ import {buildRules, DEV_CARD_COST, PIECE_COSTS, type ResourceCost} from "@/game/
 import type {Hex} from "@/game/domain/geometry/Hex.ts";
 import type {Vertex} from "@/game/domain/geometry/Vertex.ts";
 import type {Edge} from "@/game/domain/geometry/Edge.ts";
-import {Board} from "@/game/world/board/Board.ts";
+import {Board} from "@/game/domain/board/Board.ts";
 import type {BuildRejectionReason} from "@/game/events/GameEventTypes.ts";
 import {DISCARD_RISK_THRESHOLD} from "@/game/core/GameConfigurationConstants.ts";
 

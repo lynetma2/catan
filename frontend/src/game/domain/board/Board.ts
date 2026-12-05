@@ -1,6 +1,6 @@
 // world/board/Board.ts
-import {HexGrid} from './HexGrid';
-import {PlacementMap} from './PlacementMap';
+import {HexGrid} from './HexGrid.ts';
+import {PlacementMap} from './PlacementMap.ts';
 import {type PlacementSnapshot, TileKind} from "@/game/core/types.ts";
 import type {Hex} from "@/game/domain/geometry/Hex.ts";
 
