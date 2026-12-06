@@ -12,6 +12,9 @@ module.exports = {
         { name: "intent-no-wire", severity: "error",
             from: { path: "^src/game/events/intent" },
             to:   { path: "^src/game/(dto|events/(server|action)|state|network|rendering)" } },
+        { name: "features-engine-only-via-bridge", severity: "error",
+            from: { path: "^src/features", pathNot: "^src/features/game/GameCanvas" },
+            to:   { path: "^src/game/(core/Game|state|network|rendering|hud|world|mapper)" } },
     ],
     options: {
         doNotFollow: { path: "node_modules" },
