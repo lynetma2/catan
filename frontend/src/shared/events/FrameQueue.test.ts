@@ -1,8 +1,8 @@
 import {describe, expect, it, vi} from 'vitest';
 import {FrameQueue} from './FrameQueue';
 import {EventBus} from './EventBus';
-import type {GameEvent} from '@/game/events/GameEventTypes';
-import {GameEventSource} from '@/game/events/GameEventTypes';
+import type {GameEvent} from '@/game/domain/vocabulary/BuildRejectionReason';
+import {GameEventSource} from '@/game/domain/vocabulary/BuildRejectionReason';
 
 describe('FrameQueue', () => {
     it('queues events and flushes them to the bus in order', () => {

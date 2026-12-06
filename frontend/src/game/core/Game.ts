@@ -8,18 +8,14 @@ import {ResolutionManager} from "@/game/core/ResolutionManager.ts";
 import {Camera} from "@/game/core/Camera.ts";
 import {layout} from "@/game/utils/HexGeometry/Layout.ts";
 import {DEFAULT_HUD_THEME} from "@/game/rendering/theme/theme.ts";
-import {createTestGameState, TEST_SCENARIOS} from "@/game/tools/testData.ts";
-import {World} from "@/game/world/World.ts";
+import {World} from "@/game/core/World.ts";
 import {WorldRenderer} from "@/game/rendering/world/WorldRenderer.ts";
 import type {GameSnapshot} from "@/game/core/types.ts";
 import {GameEventApplier} from "@/game/state/GameEventApplier.ts";
-import {DebugTools} from "@/game/tools/DebugTools.ts";
 import {GameSocketConnection} from "@/game/network/GameSocketClient.ts";
 import type {WebSocketContextValue} from "@/shared/ws/WebSocketContext.ts";
 import type {GameEventMap} from "@/shared/events/AppEvents.ts";
 import {GameServerEvents} from "@/game/events/server/GameServerEvents.ts";
-
-const DEV_MODE = import.meta.env.DEV;
 
 export class Game {
     private readonly bus: EventBus<GameEventMap>
@@ -77,18 +73,6 @@ export class Game {
         this.inputManager = new InputManager(canvas);
         this.inputManager.register(this.hud);  // priority 10
         this.inputManager.register(this.world); // priority 0
-
-        if (DEV_MODE) {
-            //this.loadTestData();
-            new DebugTools(
-                this.sharedState,
-                this.camera,
-                this.resolution,
-                this.world,
-                this.hud,
-                this.frameQueue,
-            );
-        }
     }
 
     public start() {
@@ -142,39 +126,5 @@ export class Game {
             //this.animationService.draw(this.layoutSettings);
             
             this.animationFrameId = requestAnimationFrame(this.loop);
-    }
-
-    private loadTestData(localPlayerId: string) {
-        const load = (snapshot: GameSnapshot) => {
-            this.frameQueue.push({
-                type: GameServerEvents.state.full.success,
-                payload: {
-                    lobbyId: "test",
-                    snapshot,
-                    localPlayerId
-                },
-            });
-        };
-
-        load(createTestGameState());
-
-        // Use arrow function that always reads current game instance
-        // Survives React StrictMode remounts because it's reassigned each time
-        (window as any).loadScenario = (name: keyof typeof TEST_SCENARIOS) => {
-            const factory = TEST_SCENARIOS[name];
-            if (!factory) {
-                console.warn(
-                    `Unknown scenario "${name}". Available: ${Object.keys(TEST_SCENARIOS).join(', ')}`
-                );
-                return;
-            }
-            load(factory());
-            console.info(`%c[DEV] Loaded scenario: ${name}`, 'color: #50c050');
-        };
-
-        console.info(
-            '%c[DEV] Scenarios: ' + Object.keys(TEST_SCENARIOS).join(', '),
-            'color: #50a0e0; font-weight: bold'
-        );
     }
 }

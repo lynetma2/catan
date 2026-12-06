@@ -1,7 +1,7 @@
 import {describe, expect, it, vi} from 'vitest';
 import {EventBus} from './EventBus';
-import type {GameEvent} from '@/game/events/GameEventTypes';
-import {GameEventSource} from '@/game/events/GameEventTypes';
+import type {GameEvent} from '@/game/domain/vocabulary/BuildRejectionReason';
+import {GameEventSource} from '@/game/domain/vocabulary/BuildRejectionReason';
 
 describe('EventBus', () => {
     it('subscribes and emits events to the correct listener', () => {

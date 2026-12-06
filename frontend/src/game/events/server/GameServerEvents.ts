@@ -10,7 +10,7 @@ import {
     type Resource,
     ResourceType
 } from "@/game/core/types.ts";
-import {BuildRejectionReason} from "@/game/events/GameEventTypes.ts";
+import {BuildRejectionReason} from "@/game/domain/vocabulary/BuildRejectionReason.ts";
 import type {Hex} from "@/game/domain/geometry/Hex.ts";
 import type {Vertex} from "@/game/domain/geometry/Vertex.ts";
 import type {Edge} from "@/game/domain/geometry/Edge.ts";

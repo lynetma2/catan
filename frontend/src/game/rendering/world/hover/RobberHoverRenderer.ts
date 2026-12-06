@@ -1,7 +1,7 @@
 // rendering/world/hover/RobberHoverRenderer.ts
 import type {Camera} from "@/game/core/Camera.ts";
 import type {Vec2} from "@/game/utils/Vec2.ts";
-import type {RobberHoverState} from "@/game/world/systems/hover/RobberHoverSystem.ts";
+import type {RobberHoverState} from "@/game/core/hover/RobberHoverSystem.ts";
 import type {HoverTheme} from "@/game/rendering/world/WorldTheme.ts";
 
 export class RobberHoverRenderer {

@@ -16,7 +16,7 @@ import type {Hex} from "@/game/domain/geometry/Hex.ts";
 import type {Vertex} from "@/game/domain/geometry/Vertex.ts";
 import type {Edge} from "@/game/domain/geometry/Edge.ts";
 import {Board} from "@/game/domain/board/Board.ts";
-import type {BuildRejectionReason} from "@/game/events/GameEventTypes.ts";
+import type {BuildRejectionReason} from "@/game/domain/vocabulary/BuildRejectionReason.ts";
 import {DISCARD_RISK_THRESHOLD} from "@/game/core/GameConfigurationConstants.ts";
 import {tilesFromSnapshot, placementsFromSnapshot} from "@/game/mapper/GameSnapshotMapper.ts";
 

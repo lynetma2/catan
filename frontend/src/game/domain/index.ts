@@ -7,6 +7,7 @@ export * from "./vocabulary/BuildTargetKind.ts";
 export * from "./vocabulary/TileType.ts";
 export * from "./vocabulary/GamePhase.ts";
 export * from "./vocabulary/DevelopmentCardType.ts";
+export * from "./vocabulary/BuildRejectionReason.ts";
 export * from "./player/Resource.ts";
 export * from "./player/Player.ts";
 export * from "./tile/Tile.ts";

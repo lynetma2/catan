@@ -3,7 +3,7 @@
 // ─── Piece types ──────────────────────────────────────────────────────
 
 import {type BuildTarget, PieceType, ResourceType} from "@/game/core/types.ts";
-import {BuildRejectionReason} from "@/game/events/GameEventTypes.ts";
+import {BuildRejectionReason} from "@/game/domain/vocabulary/BuildRejectionReason.ts";
 import type {GameState} from "@/game/state/GameState.ts";
 
 export type ResourceCost = Partial<Record<ResourceType, number>>;

@@ -5,7 +5,7 @@ import type {Vertex} from "@/game/domain/geometry/Vertex.ts";
 import {edge, type Edge} from "@/game/domain/geometry/Edge.ts";
 import type {Hex} from "@/game/domain/geometry/Hex.ts";
 import type {Vec2} from "@/game/utils/Vec2.ts";
-import type {BuildHoverState} from "@/game/world/systems/hover/BuildHoverSystem.ts";
+import type {BuildHoverState} from "@/game/core/hover/BuildHoverSystem.ts";
 import {type BuildTarget, BuildTargetKind} from "@/game/core/types.ts";
 
 export class BuildHoverRenderer {
