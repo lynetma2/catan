@@ -1,5 +1,5 @@
-import {DOT_SEPARATOR, UI} from "@/events/shared/RootEventNamespaces.ts";
-import type {EventUnion} from "@/events/shared/EventTypes.ts";
+import {DOT_SEPARATOR, UI} from "@/shared/events/RootEventNamespaces.ts";
+import type {EventUnion} from "@/shared/events/EventTypes.ts";
 import {GAME_NAMESPACE} from "@/game/events/GameNamespace.ts";
 import type {PieceType} from "@/game/core/types.ts";
 

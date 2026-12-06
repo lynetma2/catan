@@ -6,8 +6,8 @@ import {hex} from "@/game/domain/geometry/Hex.ts";
 import {vertex, type Vertex} from "@/game/domain/geometry/Vertex.ts";
 import {edge, type Edge} from "@/game/domain/geometry/Edge.ts";
 import type {GameState} from "@/game/state/GameState.ts";
-import type {EventBus} from "@/game/core/EventBus.ts";
-import type {GameEventMap} from "@/events/shared/AppEvents.ts";
+import type {EventBus} from "@/shared/events/EventBus.ts";
+import type {GameEventMap} from "@/shared/events/AppEvents.ts";
 import {GameIntentEvents} from "@/game/events/intent/GameIntentEvents.ts";
 
 export type BuildHoverMode = BuildTargetKind | 'inspect';

@@ -8,15 +8,15 @@ import {
 } from "@/game/hud/panels/resource/types.ts";
 import type {GameState} from "@/game/state/GameState.ts";
 import type {ResolutionManager} from "@/game/core/ResolutionManager.ts";
-import type {EventBus} from "@/game/core/EventBus.ts";
-import type {FrameQueue} from "@/game/core/FrameQueue.ts";
+import type {EventBus} from "@/shared/events/EventBus.ts";
+import type {FrameQueue} from "@/shared/events/FrameQueue.ts";
 import {BrowseMode} from "@/game/hud/panels/resource/modes/BrowseMode.ts";
 import {type NormalizedInputEvent} from "@/game/core/Input/InputEvent.ts";
 import {TradeMode} from "@/game/hud/panels/resource/modes/TradeMode.ts";
 import {DiscardMode} from "@/game/hud/panels/resource/modes/DiscardMode.ts";
 import {ResourceSelectionMode} from "@/game/hud/panels/resource/modes/ResourceSelectionMode.ts"; // <-- Added
 import {type Rect, unionRects} from "@/game/utils/Rect.ts";
-import type {GameEventMap} from "@/events/shared/AppEvents.ts";
+import type {GameEventMap} from "@/shared/events/AppEvents.ts";
 import {GameServerEvents} from "@/game/events/server/GameServerEvents.ts";
 import {GameIntentEvents} from "@/game/events/intent/GameIntentEvents.ts";
 import {GamePhase} from "@/game/core/types";

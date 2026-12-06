@@ -8,7 +8,7 @@ import {
     TradeOfferResponseKind,
 } from "@/game/hud/panels/tradeOffer/types.ts";
 import type {ResolutionManager} from "@/game/core/ResolutionManager.ts";
-import type {FrameQueue} from "@/game/core/FrameQueue.ts";
+import type {FrameQueue} from "@/shared/events/FrameQueue.ts";
 import type {GameState} from "@/game/state/GameState.ts";
 import {TradeOfferBasePanel} from "@/game/hud/panels/tradeOffer/tradeOfferPanel/TradeOfferBasePanel.ts";
 import {
@@ -19,7 +19,7 @@ import {
 } from "@/game/hud/panels/tradeOffer/TradeOfferPanelLayout.ts";
 import {containsPoint} from "@/game/utils/Rect.ts";
 import type {Vec2} from "@/game/utils/Vec2.ts";
-import type {GameEventMap} from "@/events/shared/AppEvents.ts";
+import type {GameEventMap} from "@/shared/events/AppEvents.ts";
 import {GameActionEventCreators} from "@/game/events/action/GameActionEvents.ts";
 
 export class TradeOfferIncomingPanel extends TradeOfferBasePanel<TradeOfferIncomingState> {

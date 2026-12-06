@@ -4,13 +4,13 @@ import {
     ResourcePanelModeKind,
 } from "@/game/hud/panels/resource/types.ts";
 import {InputType, type NormalizedInputEvent} from "@/game/core/Input/InputEvent.ts";
-import type {FrameQueue} from "@/game/core/FrameQueue.ts";
+import type {FrameQueue} from "@/shared/events/FrameQueue.ts";
 import type {ResolutionManager} from "@/game/core/ResolutionManager.ts";
 import type {GameState} from "@/game/state/GameState.ts";
 import {resolveBrowseHandCards} from "@/game/hud/panels/resource/Layout/ResourceCardLayout.ts";
 import {resolveHandPanelBounds} from "@/game/hud/panels/resource/Layout/ResourcePanelLayout.ts";
 import {GameUiEventCreators} from "@/game/events/intent/GameIntentEvents.ts";
-import type {GameEventMap} from "@/events/shared/AppEvents.ts";
+import type {GameEventMap} from "@/shared/events/AppEvents.ts";
 import type {Rect} from "@/game/utils/Rect.ts";
 import {DevelopmentCardType} from "@/game/core/types.ts";
 import {GameActionEventCreators} from "@/game/events/action/GameActionEvents.ts";

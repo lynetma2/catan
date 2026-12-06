@@ -3,8 +3,8 @@ import {BuildTargetKind, GamePhase} from "@/game/core/types.ts";
 import type {Camera} from "@/game/core/Camera.ts";
 import type {Vec2} from "@/game/utils/Vec2.ts";
 import {hex, type Hex} from "@/game/domain/geometry/Hex.ts";
-import type {EventBus} from "@/game/core/EventBus.ts";
-import type {GameEventMap} from "@/events/shared/AppEvents.ts";
+import type {EventBus} from "@/shared/events/EventBus.ts";
+import type {GameEventMap} from "@/shared/events/AppEvents.ts";
 import type {GameState} from "@/game/state/GameState.ts";
 import {GameServerEvents} from "@/game/events/server/GameServerEvents.ts";
 

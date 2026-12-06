@@ -1,7 +1,7 @@
-import type {Lobby} from "../datalayer/domain/lobby/Lobby.ts";
+import type {Lobby} from "./domain/Lobby.ts";
 
-import type {LobbyPlayerServerEvent,} from "@/events/lobby/LobbyServerEvents";
-import {LobbyServerEvents} from "@/events/lobby/LobbyServerEvents";
+import type {LobbyPlayerServerEvent,} from "@/events/lobby/LobbyServerEvents.ts";
+import {LobbyServerEvents} from "@/events/lobby/LobbyServerEvents.ts";
 
 /**
  * -------------------------------------------------------

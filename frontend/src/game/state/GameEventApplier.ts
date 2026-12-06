@@ -1,7 +1,7 @@
 // core/GameEventApplier.ts
 import type {GameState} from "@/game/state/GameState.ts";
-import {EventBus} from "@/game/core/EventBus.ts";
-import type {GameEventMap} from "@/events/shared/AppEvents.ts";
+import {EventBus} from "@/shared/events/EventBus.ts";
+import type {GameEventMap} from "@/shared/events/AppEvents.ts";
 import {GameServerEvents} from "@/game/events/server/GameServerEvents.ts";
 import {GameIntentEvents} from "@/game/events/intent/GameIntentEvents.ts";
 import {GamePhase, type Resource, type StealFlow} from "@/game/core/types.ts";

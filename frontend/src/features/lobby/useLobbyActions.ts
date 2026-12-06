@@ -1,7 +1,7 @@
-import { useWebSocket } from '@/WebSocketContext';
+import { useWebSocket } from '@/shared/ws/WebSocketContext.ts';
 import {
     LobbyActionEventCreators,
-} from '@/events/lobby/LobbyActionEvents';
+} from '@/events/lobby/LobbyActionEvents.ts';
 
 export function useLobbyActions(lobbyId: string) {
     const { sendMessage } = useWebSocket();

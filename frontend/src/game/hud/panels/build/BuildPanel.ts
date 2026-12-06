@@ -1,6 +1,6 @@
 // hud/panels/build/BuildPanel.ts
 import {ButtonType} from "@/game/hud/types.ts";
-import type {FrameQueue} from "@/game/core/FrameQueue.ts";
+import type {FrameQueue} from "@/shared/events/FrameQueue.ts";
 import type {GameState} from "@/game/state/GameState.ts";
 import type {ResolutionManager} from "@/game/core/ResolutionManager.ts";
 import {GameKey, InputType, type NormalizedInputEvent} from "@/game/core/Input/InputEvent.ts";
@@ -9,8 +9,8 @@ import {BUTTON_CONFIGS, derivePanelBounds, hudLayout} from "@/game/hud/HudLayout
 import type {Vec2} from "@/game/utils/Vec2.ts";
 import {containsPoint} from "@/game/utils/Rect.ts";
 import {GamePhase, PieceType} from "@/game/core/types.ts";
-import type {EventBus} from "@/game/core/EventBus";
-import type {GameEventMap} from "@/events/shared/AppEvents.ts";
+import type {EventBus} from "@/shared/events/EventBus";
+import type {GameEventMap} from "@/shared/events/AppEvents.ts";
 import {GameIntentEvents} from "@/game/events/intent/GameIntentEvents.ts";
 import {GameServerEvents} from "@/game/events/server/GameServerEvents.ts";
 import {GameActionEventCreators, GameActionEvents} from "@/game/events/action/GameActionEvents.ts";

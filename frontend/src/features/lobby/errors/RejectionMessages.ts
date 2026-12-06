@@ -1,4 +1,4 @@
-import {GameStartRejectionReason, LobbyJoinRejectionReason} from "@/lobby/errors/RejectionReasons.ts";
+import {GameStartRejectionReason, LobbyJoinRejectionReason} from "@/features/lobby/errors/RejectionReasons.ts";
 
 
 export const lobbyJoinRejectionMessages:

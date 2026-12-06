@@ -1,4 +1,4 @@
-import type {EventBus, EventOf} from "@/game/core/EventBus.ts";
+import type {EventBus, EventOf} from "@/shared/events/EventBus.ts";
 
 export class FrameQueue<TEvents extends Record<string, any>> {
     private readonly queue: EventOf<TEvents, keyof TEvents>[] = [];

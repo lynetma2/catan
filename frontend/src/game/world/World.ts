@@ -1,8 +1,8 @@
 import type {InputLayer} from "@/game/core/Input/types.ts";
 import type {Camera} from "@/game/core/Camera.ts";
 import type {GameState} from "@/game/state/GameState.ts";
-import type {EventBus} from "@/game/core/EventBus.ts";
-import type {FrameQueue} from "@/game/core/FrameQueue.ts";
+import type {EventBus} from "@/shared/events/EventBus.ts";
+import type {FrameQueue} from "@/shared/events/FrameQueue.ts";
 import {type BuildTarget, BuildTargetKind, GamePhase, type GameSnapshot, PieceType} from "@/game/core/types.ts";
 import {InputType, type NormalizedInputEvent} from "@/game/core/Input/InputEvent.ts";
 import type {WorldState} from "@/game/world/types.ts";
@@ -11,7 +11,7 @@ import type {WorldState} from "@/game/world/types.ts";
 import {GameServerEvents} from "@/game/events/server/GameServerEvents";
 import {GameIntentEvents} from "@/game/events/intent/GameIntentEvents";
 import {GameActionEventCreators} from "@/game/events/action/GameActionEvents";
-import type {GameEventMap} from "@/events/shared/AppEvents.ts";
+import type {GameEventMap} from "@/shared/events/AppEvents.ts";
 import {type BuildHoverMode, BuildHoverSystem} from "@/game/world/systems/hover/BuildHoverSystem.ts";
 import {RobberHoverSystem} from "@/game/world/systems/hover/RobberHoverSystem.ts";
 

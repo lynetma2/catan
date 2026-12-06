@@ -1,5 +1,5 @@
 // hud/panels/tradeOffer/TradeOfferManager.ts
-import {type EventBus} from '@/game/core/EventBus';
+import {type EventBus} from '@/shared/events/EventBus';
 import {type GameState} from '@/game/state/GameState';
 import {InputType, type NormalizedInputEvent} from '@/game/core/Input/InputEvent';
 import {type ResolutionManager} from '@/game/core/ResolutionManager';
@@ -14,9 +14,9 @@ import {
     type TradeOfferPanelData,
     TradeOfferResponseKind,
 } from "@/game/hud/panels/tradeOffer/types.ts";
-import type {FrameQueue} from "@/game/core/FrameQueue.ts";
+import type {FrameQueue} from "@/shared/events/FrameQueue.ts";
 import {resolveTradeOfferPanelBounds} from "@/game/hud/panels/tradeOffer/TradeOfferPanelLayout.ts";
-import type {GameEventMap} from "@/events/shared/AppEvents.ts";
+import type {GameEventMap} from "@/shared/events/AppEvents.ts";
 import {GameServerEvents} from "@/game/events/server/GameServerEvents.ts";
 
 type TradePanel = TradeOfferIncomingPanel | TradeOfferOutgoingPanel;

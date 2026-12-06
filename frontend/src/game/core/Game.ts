@@ -1,6 +1,6 @@
 import {InputManager} from "@/game/core/Input/InputManager.ts";
-import {FrameQueue} from "@/game/core/FrameQueue.ts";
-import {EventBus} from "@/game/core/EventBus.ts";
+import {FrameQueue} from "@/shared/events/FrameQueue.ts";
+import {EventBus} from "@/shared/events/EventBus.ts";
 import {HUD} from "@/game/hud/HUD.ts";
 import {HudRenderer} from "@/game/rendering/hud/HUDRenderer.ts";
 import {GameState} from "@/game/state/GameState.ts";
@@ -15,8 +15,8 @@ import type {GameSnapshot} from "@/game/core/types.ts";
 import {GameEventApplier} from "@/game/state/GameEventApplier.ts";
 import {DebugTools} from "@/game/tools/DebugTools.ts";
 import {GameSocketConnection} from "@/game/network/GameSocketClient.ts";
-import type {WebSocketContextValue} from "@/WebSocketContext.ts";
-import type {GameEventMap} from "@/events/shared/AppEvents.ts";
+import type {WebSocketContextValue} from "@/shared/ws/WebSocketContext.ts";
+import type {GameEventMap} from "@/shared/events/AppEvents.ts";
 import {GameServerEvents} from "@/game/events/server/GameServerEvents.ts";
 
 const DEV_MODE = import.meta.env.DEV;

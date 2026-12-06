@@ -1,9 +1,9 @@
 // hud/panels/robberSteal/RobberStealPanel.ts
-import type {FrameQueue} from "@/game/core/FrameQueue.ts";
+import type {FrameQueue} from "@/shared/events/FrameQueue.ts";
 import type {GameState} from "@/game/state/GameState.ts";
 import type {Camera} from "@/game/core/Camera.ts";
-import type {EventBus} from "@/game/core/EventBus.ts";
-import type {GameEventMap} from "@/events/shared/AppEvents.ts";
+import type {EventBus} from "@/shared/events/EventBus.ts";
+import type {GameEventMap} from "@/shared/events/AppEvents.ts";
 import {InputType, type NormalizedInputEvent} from "@/game/core/Input/InputEvent.ts";
 import {containsPoint} from "@/game/utils/Rect.ts";
 import type {Vec2} from "@/game/utils/Vec2.ts";

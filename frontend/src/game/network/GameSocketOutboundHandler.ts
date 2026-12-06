@@ -1,4 +1,4 @@
-import type {EventBus} from "@/game/core/EventBus";
+import type {EventBus} from "@/shared/events/EventBus";
 import {GameActionEvents} from "@/game/events/action/GameActionEvents";
 
 /**

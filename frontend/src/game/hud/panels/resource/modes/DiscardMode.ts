@@ -6,7 +6,7 @@ import {
     TradePanelKind,
 } from "@/game/hud/panels/resource/types.ts";
 import {InputType, type NormalizedInputEvent} from "@/game/core/Input/InputEvent.ts";
-import type {FrameQueue} from "@/game/core/FrameQueue.ts";
+import type {FrameQueue} from "@/shared/events/FrameQueue.ts";
 import type {ResolutionManager} from "@/game/core/ResolutionManager.ts";
 import type {GameState} from "@/game/state/GameState.ts";
 import type {Resource} from "@/game/core/types.ts";

@@ -10,7 +10,7 @@ import {
 } from "@/game/core/types.ts";
 import type {Hex} from "@/game/domain/geometry/Hex.ts";
 import type {TradeOfferPanelData} from "@/game/hud/panels/tradeOffer/types.ts";
-import type {EventBus} from "@/game/core/EventBus.ts"; // Adjust path as needed
+import type {EventBus} from "@/shared/events/EventBus.ts"; // Adjust path as needed
 
 export enum BuildRejectionReason {
     NOT_YOUR_TURN = 'NOT_YOUR_TURN',

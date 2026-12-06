@@ -1,13 +1,13 @@
 import {type NormalizedInputEvent} from "@/game/core/Input/InputEvent.ts";
 import {type ResolutionManager} from "@/game/core/ResolutionManager.ts";
-import type {FrameQueue} from "@/game/core/FrameQueue.ts";
+import type {FrameQueue} from "@/shared/events/FrameQueue.ts";
 import type {GameState} from "@/game/state/GameState.ts";
 import {
     type PlayerResponseInput,
     type TradeOfferPanelData,
     TradeOfferResponseKind,
 } from "@/game/hud/panels/tradeOffer/types.ts";
-import type {GameEventMap} from "@/events/shared/AppEvents.ts";
+import type {GameEventMap} from "@/shared/events/AppEvents.ts";
 import type {Resource, ResourceType} from "@/game/core/types.ts";
 
 export abstract class TradeOfferBasePanel<TState> {

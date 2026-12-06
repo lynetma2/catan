@@ -1,6 +1,6 @@
 import {InputType, type NormalizedInputEvent} from "@/game/core/Input/InputEvent.ts";
 import {type Resource, ResourceType} from "@/game/core/types.ts";
-import type {FrameQueue} from "@/game/core/FrameQueue.ts";
+import type {FrameQueue} from "@/shared/events/FrameQueue.ts";
 import type {ResolutionManager} from "@/game/core/ResolutionManager.ts";
 import {
     type HitResult,
@@ -15,7 +15,7 @@ import {
 import type {Vec2} from "@/game/utils/Vec2.ts";
 import type {GameState} from "@/game/state/GameState.ts";
 import {findHitButton, findHitCard} from "@/game/hud/panels/resource/utils.ts";
-import type {GameEventMap} from "@/events/shared/AppEvents.ts";
+import type {GameEventMap} from "@/shared/events/AppEvents.ts";
 import {
     resolveResourceSelectionLayout,
     type ResourceSelectionLayout

@@ -3,17 +3,17 @@ import {useEffect, useMemo, useRef} from 'react';
 import {useNavigate, useParams} from 'react-router';
 import {v4 as uuidv4} from 'uuid';
 
-import type {Lobby, Player} from '../datalayer/domain/lobby/Lobby';
+import type {Lobby, Player} from './domain/Lobby';
 
-import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card';
-import {Label} from '@/components/ui/label';
-import {Button} from '@/components/ui/button';
-import {useWebSocket} from '@/WebSocketContext';
-import {useLobbyActions} from './useLobbyActions';
+import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card.tsx';
+import {Label} from '@/components/ui/label.tsx';
+import {Button} from '@/components/ui/button.tsx';
+import {useWebSocket} from '@/shared/ws/WebSocketContext.ts';
+import {useLobbyActions} from './useLobbyActions.ts';
 import type {StompSubscription} from '@stomp/stompjs';
-import {type LobbyPlayerServerEvent, type LobbyServerEvent, LobbyServerEvents,} from '@/events/lobby/LobbyServerEvents';
-import {assertNever} from '@/events/shared/EventTypes';
-import {applyLobbyEvent} from '@/lobby/ApplyLobbyEvent.ts';
+import {type LobbyPlayerServerEvent, type LobbyServerEvent, LobbyServerEvents,} from '@/events/lobby/LobbyServerEvents.ts';
+import {assertNever} from '@/shared/events/EventTypes.ts';
+import {applyLobbyEvent} from '@/features/lobby/ApplyLobbyEvent.ts';
 import {Check, Copy} from "lucide-react";
 
 /**

@@ -1,12 +1,12 @@
 // hud/panels/overview/PlayerOverviewPanel.ts
-import {EventBus} from '@/game/core/EventBus';
+import {EventBus} from '@/shared/events/EventBus';
 import {GameState} from '@/game/state/GameState';
 import {
     resolveOverviewPanelBounds,
     resolvePlayerRows,
     resolveStatRects
 } from "@/game/hud/panels/overview/OverviewPanelLayout.ts";
-import type {GameEventMap} from "@/events/shared/AppEvents.ts";
+import type {GameEventMap} from "@/shared/events/AppEvents.ts";
 import {GameServerEvents} from "@/game/events/server/GameServerEvents.ts";
 import type {HoveredStat, PlayerOverviewEntry, PlayerOverviewState} from "@/game/hud/panels/overview/types.ts";
 import type {Resolution, ResolutionManager} from "@/game/core/ResolutionManager.ts";
