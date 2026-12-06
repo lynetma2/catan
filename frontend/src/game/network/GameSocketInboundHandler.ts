@@ -1,8 +1,8 @@
 // GameSocketInboundHandler.ts
 
 import type {FrameQueue} from "@/game/core/FrameQueue";
-import type {GameServerEventMap} from "@/game/dto/events/GameServerEvents";
-import {GameServerEvents} from "@/game/dto/events/GameServerEvents";
+import type {GameServerEventMap} from "@/game/events/server/GameServerEvents";
+import {GameServerEvents} from "@/game/events/server/GameServerEvents";
 import type {GameSnapshot} from "@/game/core/types";
 
 export class GameSocketInboundHandler {

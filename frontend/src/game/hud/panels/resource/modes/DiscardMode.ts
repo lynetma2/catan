@@ -13,7 +13,7 @@ import type {Resource} from "@/game/core/types.ts";
 import {resolveDiscardLayout} from "@/game/hud/panels/resource/Layout/ResourcePanelLayout.ts";
 import {resolveHandCards} from "@/game/hud/panels/resource/Layout/ResourceCardLayout.ts";
 import {findHitButton, findHitCard} from "@/game/hud/panels/resource/utils.ts";
-import {GameActionEventCreators} from "@/game/dto/events/GameActionEvents.ts";
+import {GameActionEventCreators} from "@/game/events/action/GameActionEvents.ts";
 
 export class DiscardMode implements ResourcePanelMode<DiscardModeState, number> {
     private readonly frameQueue: FrameQueue;

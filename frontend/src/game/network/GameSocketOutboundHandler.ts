@@ -1,5 +1,5 @@
 import type {EventBus} from "@/game/core/EventBus";
-import {GameActionEvents} from "@/game/dto/events/GameActionEvents";
+import {GameActionEvents} from "@/game/events/action/GameActionEvents";
 
 /**
  * All GameActionEvents → STOMP (single endpoint)

@@ -2,8 +2,8 @@
 import type {GameState} from "@/game/state/GameState.ts";
 import {EventBus} from "@/game/core/EventBus.ts";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
-import {GameServerEvents} from "@/game/dto/events/GameServerEvents.ts";
-import {GameUiEvents} from "@/events/game/GameUiEvents.ts";
+import {GameServerEvents} from "@/game/events/server/GameServerEvents.ts";
+import {GameIntentEvents} from "@/game/events/intent/GameIntentEvents.ts";
 import {GamePhase, type Resource, type StealFlow} from "@/game/core/types.ts";
 
 export class GameEventApplier {
@@ -34,8 +34,8 @@ export class GameEventApplier {
         this.bus.on(GameServerEvents.build.road.success, (payload) => this.onRoadBuilt(payload));
 
         // UI → shared state
-        this.bus.on(GameUiEvents.build.enter, (payload) => this.shared.setBuildMode(payload.pieceType));
-        this.bus.on(GameUiEvents.build.exit, () => this.shared.setBuildMode(null));
+        this.bus.on(GameIntentEvents.build.enter, (payload) => this.shared.setBuildMode(payload.pieceType));
+        this.bus.on(GameIntentEvents.build.exit, () => this.shared.setBuildMode(null));
     }
 
     private onGameStateLoaded(payload: GameEventMap[typeof GameServerEvents.state.full.success]) {

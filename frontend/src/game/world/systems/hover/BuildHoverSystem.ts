@@ -8,7 +8,7 @@ import {edge, type Edge} from "@/game/domain/geometry/Edge.ts";
 import type {GameState} from "@/game/state/GameState.ts";
 import type {EventBus} from "@/game/core/EventBus.ts";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
-import {GameUiEvents} from "@/events/game/GameUiEvents.ts";
+import {GameIntentEvents} from "@/game/events/intent/GameIntentEvents.ts";
 
 export type BuildHoverMode = BuildTargetKind | 'inspect';
 
@@ -33,8 +33,8 @@ export class BuildHoverSystem {
         // Build hover owns its own subscriptions — World doesn't need to forward these.
         // build.enter: new piece type selected → recompute valid targets for that piece
         // build.exit:  selection cleared      → clear valid targets and hover state
-        bus.on(GameUiEvents.build.enter, () => this.onModeChanged());
-        bus.on(GameUiEvents.build.exit, () => this.clear());
+        bus.on(GameIntentEvents.build.enter, () => this.onModeChanged());
+        bus.on(GameIntentEvents.build.exit, () => this.clear());
     }
 
     // ─── Mode change ──────────────────────────────────────────────────

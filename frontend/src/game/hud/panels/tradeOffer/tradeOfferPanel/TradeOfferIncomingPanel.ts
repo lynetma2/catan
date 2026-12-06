@@ -20,7 +20,7 @@ import {
 import {containsPoint} from "@/game/utils/Rect.ts";
 import type {Vec2} from "@/game/utils/Vec2.ts";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
-import {GameActionEventCreators} from "@/game/dto/events/GameActionEvents.ts";
+import {GameActionEventCreators} from "@/game/events/action/GameActionEvents.ts";
 
 export class TradeOfferIncomingPanel extends TradeOfferBasePanel<TradeOfferIncomingState> {
     private hoveredButton: TradeOfferIncomingButtonType | undefined = undefined;

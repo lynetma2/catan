@@ -17,7 +17,7 @@ import {
 import type {FrameQueue} from "@/game/core/FrameQueue.ts";
 import {resolveTradeOfferPanelBounds} from "@/game/hud/panels/tradeOffer/TradeOfferPanelLayout.ts";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
-import {GameServerEvents} from "@/game/dto/events/GameServerEvents.ts";
+import {GameServerEvents} from "@/game/events/server/GameServerEvents.ts";
 
 type TradePanel = TradeOfferIncomingPanel | TradeOfferOutgoingPanel;
 

@@ -8,9 +8,9 @@ import {InputType, type NormalizedInputEvent} from "@/game/core/Input/InputEvent
 import type {WorldState} from "@/game/world/types.ts";
 
 // Event imports
-import {GameServerEvents} from "@/game/dto/events/GameServerEvents";
-import {GameUiEvents} from "@/events/game/GameUiEvents";
-import {GameActionEventCreators} from "@/game/dto/events/GameActionEvents";
+import {GameServerEvents} from "@/game/events/server/GameServerEvents";
+import {GameIntentEvents} from "@/game/events/intent/GameIntentEvents";
+import {GameActionEventCreators} from "@/game/events/action/GameActionEvents";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
 import {type BuildHoverMode, BuildHoverSystem} from "@/game/world/systems/hover/BuildHoverSystem.ts";
 import {RobberHoverSystem} from "@/game/world/systems/hover/RobberHoverSystem.ts";
@@ -117,7 +117,7 @@ export class World implements InputLayer {
             const target = this.robberHoverSystem.getTarget();
             if (!target) return false;
             this.frameQueue.push(GameActionEventCreators.placeRobber(target.hex));
-            this.frameQueue.push({type: GameUiEvents.build.exit, payload: {}});
+            this.frameQueue.push({type: GameIntentEvents.build.exit, payload: {}});
             return true;
         }
 
@@ -149,7 +149,7 @@ export class World implements InputLayer {
         }
 
         if (this.shared.currentPhase !== GamePhase.RoadBuilding) {
-            this.frameQueue.push({type: GameUiEvents.build.exit, payload: {}});
+            this.frameQueue.push({type: GameIntentEvents.build.exit, payload: {}});
         }
         return true;
     }
@@ -157,7 +157,7 @@ export class World implements InputLayer {
     private handleKeyDown(key: string): boolean {
         if (key === 'Escape' && this.shared.buildMode) {
             this.frameQueue.push({
-                type: GameUiEvents.build.exit,
+                type: GameIntentEvents.build.exit,
                 payload: {},
             });
             return true;

@@ -1,5 +1,5 @@
 import type {Vertex} from "@/game/domain/geometry/Vertex.ts";
-import {PieceType, type PlacedPiece, type PlacementState} from "@/game/core/types.ts";
+import {PieceType, type PlacedPiece, type PlacementState} from "@/game/domain/index.ts";
 import type {Edge} from "@/game/domain/geometry/Edge.ts";
 import {hex, type Hex} from "@/game/domain/geometry/Hex.ts";
 

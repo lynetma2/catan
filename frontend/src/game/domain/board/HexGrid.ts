@@ -1,7 +1,7 @@
 import {hex, type Hex} from '@/game/domain/geometry/Hex.ts';
 import {vertex, type Vertex} from '@/game/domain/geometry/Vertex.ts';
 import {edge, type Edge} from '@/game/domain/geometry/Edge.ts';
-import {type HexGridState, type LandTile, type Tile, TileKind} from "@/game/core/types.ts";
+import {type HexGridState, type LandTile, type Tile, TileKind} from "@/game/domain/index.ts";
 
 export class HexGrid {
     private tiles: Map<string, Tile> = new Map();

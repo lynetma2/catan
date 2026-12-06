@@ -3,8 +3,8 @@ import './App.css';
 import {Game} from "@/game/core/Game.ts";
 import {useNavigate, useParams} from "react-router"; // 1. Added useNavigate
 import {useWebSocket} from "@/WebSocketContext.ts";
-import {GameServerEvents} from "@/game/dto/events/GameServerEvents.ts";
-import {GameActionEvents} from "@/game/dto/events/GameActionEvents.ts";
+import {GameServerEvents} from "@/game/events/server/GameServerEvents.ts";
+import {GameActionEvents} from "@/game/events/action/GameActionEvents.ts";
 import {type EndGameSummary, GamePhase, type GameSnapshot} from "@/game/core/types.ts";
 import {EndScreen} from "@/game/hud/react/EndScreen.tsx";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";

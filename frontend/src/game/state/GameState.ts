@@ -11,7 +11,7 @@ import {
     type Resource,
     type Tile
 } from "@/game/core/types.ts";
-import {buildRules, DEV_CARD_COST, PIECE_COSTS, type ResourceCost} from "@/game/world/systems/build/BuildRules.ts";
+import {buildRules, DEV_CARD_COST, PIECE_COSTS, type ResourceCost} from "@/game/rules/BuildRules.ts";
 import type {Hex} from "@/game/domain/geometry/Hex.ts";
 import type {Vertex} from "@/game/domain/geometry/Vertex.ts";
 import type {Edge} from "@/game/domain/geometry/Edge.ts";

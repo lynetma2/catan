@@ -37,14 +37,3 @@ export type { PlacedPiece as PlacedPiece } from "@/game/domain/board/types.ts";
 export type { PlacementState as PlacementState } from "@/game/domain/board/types.ts";
 export type { HexGridState as HexGridState } from "@/game/domain/board/types.ts";
 
-export interface DiscardSession {
-    mustDiscard: boolean;
-    discardAmount: number;
-}
-
-export interface StealSession {
-    isActive: boolean;
-    retrievingPlayerId: string;
-    candidates: string[];
-}
-

@@ -17,7 +17,7 @@ import {DebugTools} from "@/game/tools/DebugTools.ts";
 import {GameSocketConnection} from "@/game/network/GameSocketClient.ts";
 import type {WebSocketContextValue} from "@/WebSocketContext.ts";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
-import {GameServerEvents} from "@/game/dto/events/GameServerEvents.ts";
+import {GameServerEvents} from "@/game/events/server/GameServerEvents.ts";
 
 const DEV_MODE = import.meta.env.DEV;
 

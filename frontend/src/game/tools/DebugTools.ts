@@ -7,9 +7,9 @@ import {type HUD} from '@/game/hud/HUD';
 import {type FrameQueue} from '@/game/core/FrameQueue';
 import {TEST_SCENARIOS} from './testData';
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
-import {GameServerEvents} from "@/game/dto/events/GameServerEvents.ts";
-import {GameActionEvents} from "@/game/dto/events/GameActionEvents.ts";
-import {GameUiEvents} from "@/events/game/GameUiEvents.ts";
+import {GameServerEvents} from "@/game/events/server/GameServerEvents.ts";
+import {GameActionEvents} from "@/game/events/action/GameActionEvents.ts";
+import {GameIntentEvents} from "@/game/events/intent/GameIntentEvents.ts";
 import type {BuildTarget, PieceType, Resource} from "@/game/core/types.ts";
 
 // ─── New‑system debug event templates ──────────────────────────────
@@ -139,14 +139,14 @@ const DEBUG_EVENT_TEMPLATES: Record<string, DebugEventTemplate> = {
 
     // UI events
     "build.enter": {
-        type: GameUiEvents.build.enter,
+        type: GameIntentEvents.build.enter,
         description: "Enter build mode",
         payload: () => ({
             pieceType: "road" as PieceType,
         }),
     },
     "build.exit": {
-        type: GameUiEvents.build.exit,
+        type: GameIntentEvents.build.exit,
         description: "Exit build mode",
         payload: () => undefined,
     },

@@ -9,11 +9,11 @@ import type {ResolutionManager} from "@/game/core/ResolutionManager.ts";
 import type {GameState} from "@/game/state/GameState.ts";
 import {resolveBrowseHandCards} from "@/game/hud/panels/resource/Layout/ResourceCardLayout.ts";
 import {resolveHandPanelBounds} from "@/game/hud/panels/resource/Layout/ResourcePanelLayout.ts";
-import {GameUiEventCreators} from "@/events/game/GameUiEvents.ts";
+import {GameUiEventCreators} from "@/game/events/intent/GameIntentEvents.ts";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
 import type {Rect} from "@/game/utils/Rect.ts";
 import {DevelopmentCardType} from "@/game/core/types.ts";
-import {GameActionEventCreators} from "@/game/dto/events/GameActionEvents.ts";
+import {GameActionEventCreators} from "@/game/events/action/GameActionEvents.ts";
 
 
 export class BrowseMode implements ResourcePanelMode<BrowseModeState> {

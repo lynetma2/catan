@@ -7,7 +7,7 @@ import type {GameEventMap} from "@/events/shared/AppEvents.ts";
 import {InputType, type NormalizedInputEvent} from "@/game/core/Input/InputEvent.ts";
 import {containsPoint} from "@/game/utils/Rect.ts";
 import type {Vec2} from "@/game/utils/Vec2.ts";
-import {GameActionEvents} from "@/game/dto/events/GameActionEvents.ts";
+import {GameActionEvents} from "@/game/events/action/GameActionEvents.ts";
 import type {RobberStealPanelState, StealTarget} from "@/game/hud/panels/robber/types.ts";
 
 // ─── Layout constants ───────────────────────────────────────────────────

@@ -18,8 +18,8 @@ import type {Vec2} from "@/game/utils/Vec2.ts";
 import type {GameState} from "@/game/state/GameState.ts";
 import {findHitButton, findHitCard} from "@/game/hud/panels/resource/utils.ts";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
-import {GameUiEventCreators} from "@/events/game/GameUiEvents.ts";
-import {GameActionEventCreators} from "@/game/dto/events/GameActionEvents.ts";
+import {GameUiEventCreators} from "@/game/events/intent/GameIntentEvents.ts";
+import {GameActionEventCreators} from "@/game/events/action/GameActionEvents.ts";
 
 export class TradeMode implements ResourcePanelMode<TradeModeState, string> {
     private readonly frameQueue: FrameQueue<GameEventMap>;

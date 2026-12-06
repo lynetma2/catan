@@ -11,9 +11,9 @@ import {containsPoint} from "@/game/utils/Rect.ts";
 import {GamePhase, PieceType} from "@/game/core/types.ts";
 import type {EventBus} from "@/game/core/EventBus";
 import type {GameEventMap} from "@/events/shared/AppEvents.ts";
-import {GameUiEvents} from "@/events/game/GameUiEvents.ts";
-import {GameServerEvents} from "@/game/dto/events/GameServerEvents.ts";
-import {GameActionEventCreators, GameActionEvents} from "@/game/dto/events/GameActionEvents.ts";
+import {GameIntentEvents} from "@/game/events/intent/GameIntentEvents.ts";
+import {GameServerEvents} from "@/game/events/server/GameServerEvents.ts";
+import {GameActionEventCreators, GameActionEvents} from "@/game/events/action/GameActionEvents.ts";
 
 const ALL_BUTTONS: ButtonType[] = [
     ButtonType.putRoad,
@@ -39,7 +39,7 @@ export class BuildPanel {
 
     private subscribeToEvents() {
         // Exit build mode (regardless of source) → clear selection
-        this.bus.on(GameUiEvents.build.exit, () => this.clearSelection());
+        this.bus.on(GameIntentEvents.build.exit, () => this.clearSelection());
         // Piece placed on board (server confirms) → clear selection
         this.bus.on(GameServerEvents.build.settlement.success, () => this.clearSelection());
         this.bus.on(GameServerEvents.build.road.success, () => this.clearSelection());
@@ -205,14 +205,14 @@ export class BuildPanel {
 
     private enterBuildMode(pieceType: PieceType) {
         this.frameQueue.push({
-            type: GameUiEvents.build.enter,
+            type: GameIntentEvents.build.enter,
             payload: {pieceType},
         });
     }
 
     private exitBuildMode() {
         this.frameQueue.push({
-            type: GameUiEvents.build.exit,
+            type: GameIntentEvents.build.exit,
             payload: {},
         });
     }

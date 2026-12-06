@@ -1,6 +1,6 @@
 import {ACTION, DOT_SEPARATOR} from "@/events/shared/RootEventNamespaces.ts";
 import type {EventUnion} from "@/events/shared/EventTypes.ts";
-import {GAME_NAMESPACE} from "@/game/dto/events/GameNamespace.ts";
+import {GAME_NAMESPACE} from "@/game/events/GameNamespace.ts";
 import type {Vertex} from "@/game/domain/geometry/Vertex.ts";
 import type {Edge} from "@/game/domain/geometry/Edge.ts";
 import type {Hex} from "@/game/domain/geometry/Hex.ts";

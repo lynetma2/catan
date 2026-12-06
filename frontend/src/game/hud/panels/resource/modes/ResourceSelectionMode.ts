@@ -24,8 +24,8 @@ import {
     resolveResourceSelectionCards,
     type ResourceSelectionCards
 } from "@/game/hud/panels/resource/Layout/ResourceCardLayout.ts";
-import {GameUiEventCreators} from "@/events/game/GameUiEvents.ts";
-import {GameActionEventCreators} from "@/game/dto/events/GameActionEvents.ts";
+import {GameUiEventCreators} from "@/game/events/intent/GameIntentEvents.ts";
+import {GameActionEventCreators} from "@/game/events/action/GameActionEvents.ts";
 
 export interface ResourceSelectionArgs {
     requiredCount: number;
