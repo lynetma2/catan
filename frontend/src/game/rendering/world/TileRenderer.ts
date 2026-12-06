@@ -2,7 +2,7 @@ import {ResourceType, type SeaTile, type Tile, TileKind} from "@/game/core/types
 import type {TileTheme} from "@/game/rendering/world/WorldTheme.ts";
 import type {Camera} from "@/game/core/Camera.ts";
 import type {Vec2} from "@/game/utils/Vec2.ts";
-import {hex} from "@/game/utils/HexGeometry/Hex.ts";
+import {hex} from "@/game/domain/geometry/Hex.ts";
 import {RESOURCE_STYLES} from "@/game/rendering/theme/ResourceTheme.ts";
 import {debugFlags} from "@/game/rendering/world/debugFlags.ts";
 

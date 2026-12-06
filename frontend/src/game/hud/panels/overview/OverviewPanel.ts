@@ -1,13 +1,13 @@
 // hud/panels/overview/PlayerOverviewPanel.ts
-import {EventBus} from '@/game/core/EventBus';
-import {SharedState} from '@/game/core/SharedState';
+import {EventBus} from '@/shared/events/EventBus';
+import {GameState} from '@/game/state/GameState';
 import {
     resolveOverviewPanelBounds,
     resolvePlayerRows,
     resolveStatRects
 } from "@/game/hud/panels/overview/OverviewPanelLayout.ts";
-import type {GameEventMap} from "@/events/shared/AppEvents.ts";
-import {GameServerEvents} from "@/events/game/GameServerEvents.ts";
+import type {GameEventMap} from "@/shared/events/AppEvents.ts";
+import {GameServerEvents} from "@/game/events/server/GameServerEvents.ts";
 import type {HoveredStat, PlayerOverviewEntry, PlayerOverviewState} from "@/game/hud/panels/overview/types.ts";
 import type {Resolution, ResolutionManager} from "@/game/core/ResolutionManager.ts";
 import {InputType, type NormalizedInputEvent} from "@/game/core/Input/InputEvent.ts";
@@ -20,7 +20,7 @@ export class PlayerOverviewPanel {
 
     constructor(
         private readonly bus: EventBus<GameEventMap>,
-        private readonly shared: SharedState,
+        private readonly shared: GameState,
         private readonly resolution: ResolutionManager,
     ) {
         this.subscribeToEvents();

@@ -6,19 +6,19 @@ import {
     TradePanelKind,
 } from "@/game/hud/panels/resource/types.ts";
 import {InputType, type NormalizedInputEvent} from "@/game/core/Input/InputEvent.ts";
-import type {FrameQueue} from "@/game/core/FrameQueue.ts";
+import type {FrameQueue} from "@/shared/events/FrameQueue.ts";
 import type {ResolutionManager} from "@/game/core/ResolutionManager.ts";
-import type {SharedState} from "@/game/core/SharedState.ts";
+import type {GameState} from "@/game/state/GameState.ts";
 import type {Resource} from "@/game/core/types.ts";
 import {resolveDiscardLayout} from "@/game/hud/panels/resource/Layout/ResourcePanelLayout.ts";
 import {resolveHandCards} from "@/game/hud/panels/resource/Layout/ResourceCardLayout.ts";
 import {findHitButton, findHitCard} from "@/game/hud/panels/resource/utils.ts";
-import {GameActionEventCreators} from "@/events/game/GameActionEvents.ts";
+import {GameActionEventCreators} from "@/game/events/action/GameActionEvents.ts";
 
 export class DiscardMode implements ResourcePanelMode<DiscardModeState, number> {
     private readonly frameQueue: FrameQueue;
     private readonly resolution: ResolutionManager;
-    private readonly sharedState: SharedState;
+    private readonly sharedState: GameState;
     private hoveredCardId: string | null = null;
     private hoveredButton: DiscardButtonType | null = null;
     private selectedCards: Set<string> = new Set();
@@ -26,7 +26,7 @@ export class DiscardMode implements ResourcePanelMode<DiscardModeState, number> 
     constructor(
         frameQueue: FrameQueue,
         resolution: ResolutionManager,
-        sharedState: SharedState,
+        sharedState: GameState,
     ) {
         this.frameQueue = frameQueue;
         this.resolution = resolution;

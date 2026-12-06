@@ -1,10 +1,10 @@
 import type {IMessage, StompSubscription} from "@stomp/stompjs";
-import type {EventBus} from "@/game/core/EventBus";
-import type {FrameQueue} from "@/game/core/FrameQueue";
+import type {EventBus} from "@/shared/events/EventBus";
+import type {FrameQueue} from "@/shared/events/FrameQueue";
 import {GameSocketInboundHandler} from "@/game/network/GameSocketInboundHandler";
 import {GameSocketOutboundHandler} from "@/game/network/GameSocketOutboundHandler";
-import type {WebSocketContextValue} from "@/WebSocketContext";
-import {GameActionEvents} from "@/events/game/GameActionEvents";
+import type {WebSocketContextValue} from "@/shared/ws/WebSocketContext";
+import {GameActionEvents} from "@/game/events/action/GameActionEvents";
 
 export class GameSocketConnection {
     private readonly inbound: GameSocketInboundHandler;

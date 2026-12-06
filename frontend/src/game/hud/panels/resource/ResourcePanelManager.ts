@@ -6,26 +6,26 @@ import {
     type ResourcePanelModeState,
     TradePanelKind
 } from "@/game/hud/panels/resource/types.ts";
-import type {SharedState} from "@/game/core/SharedState.ts";
+import type {GameState} from "@/game/state/GameState.ts";
 import type {ResolutionManager} from "@/game/core/ResolutionManager.ts";
-import type {EventBus} from "@/game/core/EventBus.ts";
-import type {FrameQueue} from "@/game/core/FrameQueue.ts";
+import type {EventBus} from "@/shared/events/EventBus.ts";
+import type {FrameQueue} from "@/shared/events/FrameQueue.ts";
 import {BrowseMode} from "@/game/hud/panels/resource/modes/BrowseMode.ts";
 import {type NormalizedInputEvent} from "@/game/core/Input/InputEvent.ts";
 import {TradeMode} from "@/game/hud/panels/resource/modes/TradeMode.ts";
 import {DiscardMode} from "@/game/hud/panels/resource/modes/DiscardMode.ts";
 import {ResourceSelectionMode} from "@/game/hud/panels/resource/modes/ResourceSelectionMode.ts"; // <-- Added
 import {type Rect, unionRects} from "@/game/utils/Rect.ts";
-import type {GameEventMap} from "@/events/shared/AppEvents.ts";
-import {GameServerEvents} from "@/events/game/GameServerEvents.ts";
-import {GameUiEvents} from "@/events/game/GameUiEvents.ts";
+import type {GameEventMap} from "@/shared/events/AppEvents.ts";
+import {GameServerEvents} from "@/game/events/server/GameServerEvents.ts";
+import {GameIntentEvents} from "@/game/events/intent/GameIntentEvents.ts";
 import {GamePhase} from "@/game/core/types";
 
 export class ResourcePanelManager {
     private mode: ResourcePanelMode<ResourcePanelModeState>;
 
     constructor(
-        public readonly shared: SharedState,
+        public readonly shared: GameState,
         public readonly resolution: ResolutionManager,
         public readonly bus: EventBus<GameEventMap>,
         private readonly frameQueue: FrameQueue<GameEventMap>,
@@ -49,27 +49,27 @@ export class ResourcePanelManager {
         });
 
         // Trade UI events
-        this.bus.on(GameUiEvents.trade.start, (payload) => {
+        this.bus.on(GameIntentEvents.trade.start, (payload) => {
             this.transitionTo(
                 new TradeMode(this.frameQueue, this.resolution, this.shared),
                 payload.initialSelection,
             );
         });
-        this.bus.on(GameUiEvents.trade.end, () => {
+        this.bus.on(GameIntentEvents.trade.end, () => {
             this.transitionTo(new BrowseMode(this.frameQueue, this.resolution, this.shared));
         });
-        this.bus.on(GameUiEvents.trade.cancel, () => {
+        this.bus.on(GameIntentEvents.trade.cancel, () => {
             this.transitionTo(new BrowseMode(this.frameQueue, this.resolution, this.shared));
         });
 
         // ─── Resource Selection UI events (Monopoly / Year of Plenty) ─────────
-        this.bus.on(GameUiEvents.resourceSelection.start, (payload) => {
+        this.bus.on(GameIntentEvents.resourceSelection.start, (payload) => {
             this.transitionTo(
                 new ResourceSelectionMode(this.frameQueue, this.resolution, this.shared),
                 {requiredCount: payload.requiredCount, usedCardId: payload.usedCardId}
             );
         });
-        this.bus.on(GameUiEvents.resourceSelection.cancel, () => {
+        this.bus.on(GameIntentEvents.resourceSelection.cancel, () => {
             this.transitionTo(new BrowseMode(this.frameQueue, this.resolution, this.shared));
         });
 

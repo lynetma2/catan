@@ -1,0 +1,216 @@
+import type {InputLayer} from "@/game/core/Input/types.ts";
+import type {Camera} from "@/game/core/Camera.ts";
+import type {GameState} from "@/game/state/GameState.ts";
+import type {EventBus} from "@/shared/events/EventBus.ts";
+import type {FrameQueue} from "@/shared/events/FrameQueue.ts";
+import {type BuildTarget, BuildTargetKind, GamePhase, type GameSnapshot, PieceType} from "@/game/core/types.ts";
+import {InputType, type NormalizedInputEvent} from "@/game/core/Input/InputEvent.ts";
+import type {WorldState} from "@/game/rendering/world/WorldState.ts";
+import {GameServerEvents} from "@/game/events/server/GameServerEvents.ts";
+import {GameIntentEvents} from "@/game/events/intent/GameIntentEvents.ts";
+import {GameActionEventCreators} from "@/game/events/action/GameActionEvents.ts";
+import type {GameEventMap} from "@/shared/events/AppEvents.ts";
+import {type BuildHoverMode, BuildHoverSystem} from "@/game/core/hover/BuildHoverSystem.ts";
+import {RobberHoverSystem} from "@/game/core/hover/RobberHoverSystem.ts";
+
+export class World implements InputLayer {
+    readonly priority = 0;
+
+    private readonly buildHoverSystem: BuildHoverSystem;
+    private readonly robberHoverSystem: RobberHoverSystem;
+
+    private isPanning: boolean = false;
+    private lastPanPos: { x: number; y: number } | null = null;
+
+    constructor(
+        private readonly bus: EventBus<GameEventMap>,
+        private readonly frameQueue: FrameQueue<GameEventMap>,
+        private readonly shared: GameState,
+        private readonly camera: Camera,
+    ) {
+        this.buildHoverSystem = new BuildHoverSystem(camera, shared, bus);
+        this.robberHoverSystem = new RobberHoverSystem(camera, shared, bus);
+        this.subscribeToEvents();
+    }
+
+    // ─── Subscriptions ────────────────────────────────────────────────
+
+    private subscribeToEvents() {
+        this.bus.on(GameServerEvents.state.full.success, (payload) =>
+            this.onGameStateLoaded(payload)
+        );
+        this.bus.on(GameServerEvents.state.phase.change.success, () => this.buildHoverSystem.onModeChanged());
+        this.bus.on(GameServerEvents.build.road.success, () => this.buildHoverSystem.onModeChanged());
+    }
+
+    private onGameStateLoaded(payload: {
+        lobbyId: string;
+        snapshot: GameSnapshot;
+        localPlayerId: string;
+    }) {
+        const {snapshot} = payload;
+        this.buildHoverSystem.onModeChanged();
+        this.robberHoverSystem.onPhaseChanged(snapshot.currentPhase);
+    }
+
+    // ─── Input ────────────────────────────────────────────────────────
+
+    handleInput(event: NormalizedInputEvent): boolean {
+        if (event.type === InputType.KeyDown) {
+            return this.handleKeyDown(event.key);
+        }
+
+        if (event.type === InputType.MouseDown && this.isPanButton(event.button)) {
+            this.isPanning = true;
+            this.lastPanPos = event.screenPos;
+            return true;
+        }
+
+        if (event.type === InputType.MouseUp) {
+            this.isPanning = false;
+            this.lastPanPos = null;
+            return false;
+        }
+
+        if (event.type === InputType.MouseMove) {
+            if (this.isPanning && this.lastPanPos) {
+                this.camera.panBy({
+                    x: event.screenPos.x - this.lastPanPos.x,
+                    y: event.screenPos.y - this.lastPanPos.y,
+                });
+                this.lastPanPos = event.screenPos;
+                return true;
+            }
+
+            // Route mousemove to whichever hover system is active
+            if (this.shared.mustPlaceRobber && this.shared.isLocalPlayersTurn) {
+                this.robberHoverSystem.update(event.screenPos);
+            } else {
+                this.buildHoverSystem.update(event.screenPos, this.resolveBuildHoverMode());
+            }
+            return false;
+        }
+
+        if (event.type === InputType.Wheel) {
+            this.camera.zoomAt(event.screenPos, event.delta > 0 ? 0.9 : 1.1);
+            return true;
+        }
+
+        if (event.type === InputType.MouseClick) {
+            return this.handleClick(event.screenPos);
+        }
+
+        if (event.type === InputType.MouseLeave) {
+            this.buildHoverSystem.clearHover();
+            this.robberHoverSystem.clearHover();
+            return false;
+        }
+
+        return false;
+    }
+
+    private handleClick(screenPos: { x: number; y: number }): boolean {
+        // Robber placement click — routed to its own system
+        if (this.shared.mustPlaceRobber && this.shared.isLocalPlayersTurn) {
+            const target = this.robberHoverSystem.getTarget();
+            if (!target) return false;
+            this.frameQueue.push(GameActionEventCreators.placeRobber(target.hex));
+            this.frameQueue.push({type: GameIntentEvents.build.exit, payload: {}});
+            return true;
+        }
+
+        // Build/inspect click
+        const target = this.buildHoverSystem.getTarget();
+        const buildMode = this.shared.buildMode;
+
+        if (!target) return false;
+
+        const pieceType = buildMode ?? this.inferPieceType(target);
+        if (!pieceType) return false;
+
+        switch (pieceType) {
+            case PieceType.City:
+                if (target.kind === BuildTargetKind.Vertex) {
+                    this.frameQueue.push(GameActionEventCreators.placeCity(target.vertex));
+                }
+                break;
+            case PieceType.Road:
+                if (target.kind === BuildTargetKind.Edge) {
+                    this.frameQueue.push(GameActionEventCreators.placeRoad(target.edge));
+                }
+                break;
+            case PieceType.Settlement:
+                if (target.kind === BuildTargetKind.Vertex) {
+                    this.frameQueue.push(GameActionEventCreators.placeSettlement(target.vertex));
+                }
+                break;
+        }
+
+        if (this.shared.currentPhase !== GamePhase.RoadBuilding) {
+            this.frameQueue.push({type: GameIntentEvents.build.exit, payload: {}});
+        }
+        return true;
+    }
+
+    private handleKeyDown(key: string): boolean {
+        if (key === 'Escape' && this.shared.buildMode) {
+            this.frameQueue.push({
+                type: GameIntentEvents.build.exit,
+                payload: {},
+            });
+            return true;
+        }
+        return false;
+    }
+
+    // ─── Update ───────────────────────────────────────────────────────
+
+    update(_deltaTimeMs: number) {
+        // Reserved for time‑based world concerns
+        // Systems react to events in their constructors
+    }
+
+    // ─── State ────────────────────────────────────────────────────────
+
+    getState(): WorldState {
+        return {
+            buildHover: this.buildHoverSystem.getState(),
+            robberHover: this.robberHoverSystem.getState(),
+            placements: this.shared.board.placementMap.getState(),
+            tiles: this.shared.board.hexGrid.getState(),
+        };
+    }
+
+    // ─── Private helpers ──────────────────────────────────────────────
+
+    private resolveBuildHoverMode(): BuildHoverMode {
+        switch (this.shared.buildMode) {
+            case PieceType.Road:
+                return BuildTargetKind.Edge;
+            case PieceType.Settlement:
+            case PieceType.City:
+                return BuildTargetKind.Vertex;
+            default:
+                return 'inspect';
+        }
+    }
+
+    private isPanButton(button: string): boolean {
+        return button === 'middle' || button === 'right';
+    }
+
+    private inferPieceType(target: BuildTarget): PieceType | null {
+        const playerId = this.shared.localPlayerId;
+        switch (target.kind) {
+            case BuildTargetKind.Vertex:
+                if (playerId && this.shared.canBuild(PieceType.City, target, playerId)) {
+                    return PieceType.City;
+                }
+                return PieceType.Settlement;
+            case BuildTargetKind.Edge:
+                return PieceType.Road;
+            default:
+                return null;
+        }
+    }
+}

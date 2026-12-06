@@ -1,6 +1,6 @@
 import type {Vec2} from "@/game/utils/Vec2.ts";
 import type {Orientation} from "@/game/utils/HexGeometry/Orientation.ts";
-import {hex, type Hex} from "@/game/utils/HexGeometry/Hex.ts";
+import {hex, type Hex} from "@/game/domain/geometry/Hex.ts";
 
 /**
  * Configuration for drawing and interacting with the hex grid.

@@ -1,13 +1,13 @@
 // hud/panels/robberSteal/RobberStealPanel.ts
-import type {FrameQueue} from "@/game/core/FrameQueue.ts";
-import type {SharedState} from "@/game/core/SharedState.ts";
+import type {FrameQueue} from "@/shared/events/FrameQueue.ts";
+import type {GameState} from "@/game/state/GameState.ts";
 import type {Camera} from "@/game/core/Camera.ts";
-import type {EventBus} from "@/game/core/EventBus.ts";
-import type {GameEventMap} from "@/events/shared/AppEvents.ts";
+import type {EventBus} from "@/shared/events/EventBus.ts";
+import type {GameEventMap} from "@/shared/events/AppEvents.ts";
 import {InputType, type NormalizedInputEvent} from "@/game/core/Input/InputEvent.ts";
 import {containsPoint} from "@/game/utils/Rect.ts";
 import type {Vec2} from "@/game/utils/Vec2.ts";
-import {GameActionEvents} from "@/events/game/GameActionEvents.ts";
+import {GameActionEvents} from "@/game/events/action/GameActionEvents.ts";
 import type {RobberStealPanelState, StealTarget} from "@/game/hud/panels/robber/types.ts";
 
 // ─── Layout constants ───────────────────────────────────────────────────
@@ -23,7 +23,7 @@ export class RobberStealPanel {
     constructor(
         private readonly bus: EventBus<GameEventMap>,
         private readonly frameQueue: FrameQueue<GameEventMap>,
-        private readonly sharedState: SharedState,
+        private readonly sharedState: GameState,
         private readonly camera: Camera,
     ) {
         this.subscribeToEvents();

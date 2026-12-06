@@ -1,6 +1,6 @@
-import {SERVER, DOT_SEPARATOR, PLAYER} from "@/events/shared/RootEventNamespaces.ts";
-import type {DeepValues, EventsFromGroup, EventUnion} from "@/events/shared/EventTypes.ts";
-import type {Lobby} from "@/datalayer/domain/lobby/Lobby.ts";
+import {SERVER, DOT_SEPARATOR, PLAYER} from "@/shared/events/RootEventNamespaces.ts";
+import type {DeepValues, EventsFromGroup, EventUnion} from "@/shared/events/EventTypes.ts";
+import type {Lobby} from "@/features/lobby/domain/Lobby.ts";
 
 export const LOBBY = "lobby" as const;
 export const LOBBY_SERVER = `${SERVER}${DOT_SEPARATOR}${LOBBY}${DOT_SEPARATOR}` as const;

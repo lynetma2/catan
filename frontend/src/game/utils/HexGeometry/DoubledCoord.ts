@@ -1,4 +1,4 @@
-import type {Hex} from "@/game/utils/HexGeometry/Hex.ts";
+import type {Hex} from "@/game/domain/geometry/Hex.ts";
 
 /**
  * A coordinate system where spacing is doubled to avoid floating point math

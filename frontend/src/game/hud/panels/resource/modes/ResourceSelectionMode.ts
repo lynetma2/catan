@@ -1,6 +1,6 @@
 import {InputType, type NormalizedInputEvent} from "@/game/core/Input/InputEvent.ts";
 import {type Resource, ResourceType} from "@/game/core/types.ts";
-import type {FrameQueue} from "@/game/core/FrameQueue.ts";
+import type {FrameQueue} from "@/shared/events/FrameQueue.ts";
 import type {ResolutionManager} from "@/game/core/ResolutionManager.ts";
 import {
     type HitResult,
@@ -13,9 +13,9 @@ import {
     TradePanelKind
 } from "@/game/hud/panels/resource/types.ts";
 import type {Vec2} from "@/game/utils/Vec2.ts";
-import type {SharedState} from "@/game/core/SharedState.ts";
+import type {GameState} from "@/game/state/GameState.ts";
 import {findHitButton, findHitCard} from "@/game/hud/panels/resource/utils.ts";
-import type {GameEventMap} from "@/events/shared/AppEvents.ts";
+import type {GameEventMap} from "@/shared/events/AppEvents.ts";
 import {
     resolveResourceSelectionLayout,
     type ResourceSelectionLayout
@@ -24,8 +24,8 @@ import {
     resolveResourceSelectionCards,
     type ResourceSelectionCards
 } from "@/game/hud/panels/resource/Layout/ResourceCardLayout.ts";
-import {GameUiEventCreators} from "@/events/game/GameUiEvents.ts";
-import {GameActionEventCreators} from "@/events/game/GameActionEvents.ts";
+import {GameUiEventCreators} from "@/game/events/intent/GameIntentEvents.ts";
+import {GameActionEventCreators} from "@/game/events/action/GameActionEvents.ts";
 
 export interface ResourceSelectionArgs {
     requiredCount: number;
@@ -35,7 +35,7 @@ export interface ResourceSelectionArgs {
 export class ResourceSelectionMode implements ResourcePanelMode<ResourceSelectionState, ResourceSelectionArgs> {
     private readonly frameQueue: FrameQueue<GameEventMap>;
     private readonly resolution: ResolutionManager;
-    private readonly sharedState: SharedState;
+    private readonly sharedState: GameState;
 
     private requiredCount: number = 1;
     private usedCardId: string;
@@ -43,7 +43,7 @@ export class ResourceSelectionMode implements ResourcePanelMode<ResourceSelectio
     private hoveredButton: TradeButtonType | null = null;
     private hoveredCardId: string | null = null;
 
-    constructor(frameQueue: FrameQueue<GameEventMap>, resolution: ResolutionManager, sharedState: SharedState) {
+    constructor(frameQueue: FrameQueue<GameEventMap>, resolution: ResolutionManager, sharedState: GameState) {
         this.frameQueue = frameQueue;
         this.resolution = resolution;
         this.sharedState = sharedState;

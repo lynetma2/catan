@@ -8,8 +8,8 @@ import {
     TradeOfferResponseKind,
 } from "@/game/hud/panels/tradeOffer/types.ts";
 import type {ResolutionManager} from "@/game/core/ResolutionManager.ts";
-import type {FrameQueue} from "@/game/core/FrameQueue.ts";
-import type {SharedState} from "@/game/core/SharedState.ts";
+import type {FrameQueue} from "@/shared/events/FrameQueue.ts";
+import type {GameState} from "@/game/state/GameState.ts";
 import {TradeOfferBasePanel} from "@/game/hud/panels/tradeOffer/tradeOfferPanel/TradeOfferBasePanel.ts";
 import {
     resolvePlayerResponses,
@@ -19,8 +19,8 @@ import {
 } from "@/game/hud/panels/tradeOffer/TradeOfferPanelLayout.ts";
 import {containsPoint} from "@/game/utils/Rect.ts";
 import type {Vec2} from "@/game/utils/Vec2.ts";
-import type {GameEventMap} from "@/events/shared/AppEvents.ts";
-import {GameActionEventCreators} from "@/events/game/GameActionEvents.ts";
+import type {GameEventMap} from "@/shared/events/AppEvents.ts";
+import {GameActionEventCreators} from "@/game/events/action/GameActionEvents.ts";
 
 export class TradeOfferIncomingPanel extends TradeOfferBasePanel<TradeOfferIncomingState> {
     private hoveredButton: TradeOfferIncomingButtonType | undefined = undefined;
@@ -29,7 +29,7 @@ export class TradeOfferIncomingPanel extends TradeOfferBasePanel<TradeOfferIncom
     constructor(
         protected readonly resolution: ResolutionManager,
         protected readonly frameQueue: FrameQueue<GameEventMap>,
-        protected readonly sharedState: SharedState,
+        protected readonly sharedState: GameState,
         data: TradeOfferPanelData,
     ) {
         super(resolution, frameQueue, sharedState, data);

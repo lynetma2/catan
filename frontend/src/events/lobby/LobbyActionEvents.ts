@@ -1,6 +1,6 @@
-import { ACTION, DOT_SEPARATOR, PLAYER } from "@/events/shared/RootEventNamespaces.ts";
+import { ACTION, DOT_SEPARATOR, PLAYER } from "@/shared/events/RootEventNamespaces.ts";
 import { LOBBY } from "@/events/lobby/LobbyNamespace.ts";
-import type {EventsFromGroup, EventUnion} from "@/events/shared/EventTypes.ts";
+import type {EventsFromGroup, EventUnion} from "@/shared/events/EventTypes.ts";
 
 export const LOBBY_ACTION = `${ACTION}${DOT_SEPARATOR}${LOBBY}${DOT_SEPARATOR}`;
 export const PLAYER_LOBBY_ACTION = `${LOBBY_ACTION}${PLAYER}${DOT_SEPARATOR}`;

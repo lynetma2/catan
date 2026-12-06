@@ -1,7 +1,7 @@
 // hud/HUD.ts
-import {type EventBus} from '@/game/core/EventBus';
-import {type FrameQueue} from '@/game/core/FrameQueue';
-import {type SharedState} from '@/game/core/SharedState';
+import {type EventBus} from '@/shared/events/EventBus';
+import {type FrameQueue} from '@/shared/events/FrameQueue';
+import {type GameState} from '@/game/state/GameState';
 import {type ResolutionManager} from '@/game/core/ResolutionManager';
 import {BuildPanel} from './panels/build/BuildPanel.ts';
 import type {InputLayer} from "@/game/core/Input/types.ts";
@@ -15,8 +15,8 @@ import {ResourcePanelManager} from "@/game/hud/panels/resource/ResourcePanelMana
 import {TradeOfferManager} from "@/game/hud/panels/tradeOffer/TradeOfferManager.ts";
 import {RobberStealPanel} from "@/game/hud/panels/robber/RobberStealPanel.ts";
 import type {Camera} from "@/game/core/Camera.ts";
-import {GameServerEvents} from "@/events/game/GameServerEvents.ts";
-import type {GameEventMap} from "@/events/shared/AppEvents.ts";
+import {GameServerEvents} from "@/game/events/server/GameServerEvents.ts";
+import type {GameEventMap} from "@/shared/events/AppEvents.ts";
 
 export class HUD implements InputLayer {
     readonly priority = 10;
@@ -30,7 +30,7 @@ export class HUD implements InputLayer {
 
     constructor(
         private readonly bus:        EventBus,
-        private readonly shared:     SharedState,
+        private readonly shared:     GameState,
         frameQueue: FrameQueue,
         resolution: ResolutionManager,
         camera: Camera,
